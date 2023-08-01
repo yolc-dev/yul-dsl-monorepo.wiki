@@ -1,3 +1,5 @@
+@import url(https://cdn.jsdelivr.net/npm/firacode@6.2.0/distr/fira_code.css);
+
 :root {
     --r-main-font-size: 30px;
 }
@@ -15,6 +17,13 @@ h2.author {
 h2.date {
     font-size: 1em;
     font-weight: bold;
+}
+
+.reveal blockquote {
+    text-align: left;
+}
+.reveal code {
+    font-family: 'Fira Code', monospace;
 }
 
 .left {
