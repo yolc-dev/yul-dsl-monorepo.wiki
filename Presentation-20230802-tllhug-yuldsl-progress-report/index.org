@@ -1,0 +1,21 @@
+#+title: A Frontend for YulDSL Using Linear Haskell
+#+subtitle: Tallinn HUG Meetup #1 (2023-08-02)
+#+author: Miao, ZhiCheng (@hellwolf)
+#+email: zhicheng.miao@gmail.com
+
+#+startup: overview
+#+options: num:nil toc:nil timestamp:nil
+#+reveal_init_options: navigationMode: "linear", transitionSpeed: "fast"
+#+reveal_theme: night
+#+reveal_trans: concave
+#+reveal_extra_css: ../css/presentation-dark.css
+#+-reveal_title_slide_background: ../images/sf-slide-dark2022-bg1.png
+#+-reveal_default_slide_background: ../images/sf-slide-dark2022-bg1.png
+
+#+begin_notes :revisions
+|       Date | Notes                |
+| 2023-08-01 | First draft started. |
+#+end_notes
+
+* What Is Linear Function
+* Thank You
