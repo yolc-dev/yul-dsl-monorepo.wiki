@@ -10,5 +10,5 @@ clean:
 
 .PHONY: build build-* clean
 
-%.org: %/index.org
+%.org: %/index.org utils/normalize-org-file.sh
 	./utils/normalize-org-file.sh "$<" "$@"
