@@ -84,6 +84,7 @@ data YulCat a b where
 1) Promote Haskell an advanced alternative to Solidity to build on EVM.
 2) Making a case that we should build fewer new languages when some advanced language, such as Haskell, is well suited
    to provide eDSL to new problem domains.
+3) Building smart contracts at /Superfluid/ using /YulDSL/.
 * Linear Functions & SMC
 ** The Paper
 Bernardy, Jean-Philippe, and Arnaud Spiwack. "Evaluating linear functions to symmetric monoidal categories."
