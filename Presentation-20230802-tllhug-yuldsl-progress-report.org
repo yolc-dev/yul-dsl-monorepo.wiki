@@ -134,7 +134,9 @@ Szabo [1978, Ch. 3] or Benton [1995].
   - etc.
 * Linear Haskell
 ** ~-XLinearTypes~
-- "A function f is linear if: when its result is consumed exactly once, then its argument is consumed exactly once."
+#+begin_quote
+A function f is linear if: when its result is consumed exactly once, then its argument is consumed exactly once.
+#+end_quote
 - linearity over the arrow: ~%1 ->~
 - Linear polymorphism: ~forall w. a %w -> b~
 - Status: experimental and with limitations.
@@ -160,7 +162,7 @@ decode :: forall a b k con.
        -> a `k` b
 #+end_src
 ** An Demo:  In-place QuickSort
-[[Presentation-20230802-tllhug-yuldsl-progress-report/linear-haskell-demo.hs]]
+[[Presentation-20230802-tllhug-yuldsl-progress-report/linear-haskell-demo.hs][linear-haskell-demo.hs]]
 
 (taken from a Tweag blog post)
 * YOLC: A Frontend for YulDSL
