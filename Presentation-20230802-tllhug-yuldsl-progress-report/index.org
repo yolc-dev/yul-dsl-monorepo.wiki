@@ -29,7 +29,32 @@
 - /Yul/ is an intermediate language designed to support different backends.
 - But for now, Yul is tightly coupled with /Solidity/ as its frontend language and /EVM/ (Ethereum Virtual Machine) as
   its backend.
+  - Solidity is the de-facto programming language for EVM.
+  - "Web3 projects lose over $2 billion to hacks and exploits in 2022" alone.
 - /YulDSL/ is a DSL for /Yul/.
+
+** An Yul Example
+  #+begin_src yul
+object "Contract1" {
+    // This is the constructor code of the contract.
+    code {
+        function power(base, exponent) -> result {
+            switch exponent
+            case 0 { result := 1 }
+            case 1 { result := base }
+            default {
+                result := power(mul(base, base), div(exponent, 2))
+                switch mod(exponent, 2)
+                case 1 { result := mul(base, result) }
+            }
+        }
+
+        power
+    }
+}
+    // ...
+}
+  #+end_src
 ** /YulDSL/ as a Categorical Language
 *** Definition of /Category/
 #+begin_src haskell
@@ -82,8 +107,10 @@ data YulCat a b where
   for them.
 ** Motivation Behind /YulDSL/
 #+attr_reveal: :frag (roll-in)
-1) Promote Haskell as an advanced alternative to Solidity for building on EVM.
-2) Making a case that we should build fewer new languages when some advanced language, such as Haskell, is well suited
+1) Promote Haskell as a safe alternative to Solidity for building on EVM. Why Haskell?
+   * Leverage its strong type system, tooling and library ecosystem.
+   * Interopable with Agda, a language suited for writing smart contracts the correctness-by-construction way.
+2) Making a case that we should build fewer new languages when some mature language, such as Haskell, is well suited
    to provide eDSL to new problem domains.
 3) Building smart contracts at /Superfluid/ using /YulDSL/.
 * Linear Functions & SMC
@@ -122,7 +149,7 @@ Szabo [1978, Ch. 3] or Benton [1995].
 A function f is linear if: when its result is consumed exactly once, then its argument is consumed exactly once.
 #+end_quote
 - linearity over the arrow: ~a %1 ->~
-- Linear polymorphism: ~forall a b w. a %w -> b~
+- Multiplicity-polymorphism: ~forall a b w. a %w -> b~
 - Status: experimental and has limitations.
 ** Relevant Libraries
 *** linear-base
@@ -218,6 +245,8 @@ yol_module_spec: {package_path:}module_name{[symbol...,]}
 #+end_example
 *** Full Pipeline
 #+begin_src plantuml :file yolc-pipeline.png
+scale 500 height
+
 artifact "YulDSL in Haskell" as hsyuldsl
 artifact "YulDSL in Rust :D" as rsyuldsl
 artifact "Visual Block for YulDSL" as vbyuldsl
@@ -227,8 +256,8 @@ agent solc
 artifact "EVM Bytecode" as evmbin
 agent forge
 artifact "EVM Network Instance" as evmnetwork
-hsyuldsl -down-> yolc : Compilile to YulDSL
-rsyuldsl -down-> yolc : Compilile to YulDSL
+hsyuldsl -down-> yolc : Compile to YulDSL
+rsyuldsl -down-> yolc : Compile to YulDSL
 vbyuldsl -down-> yolc : Editing YulDSL visually
 yolc     -down-> yulcode : Code generation
 yulcode  -down-> solc : Pass yul to solc
