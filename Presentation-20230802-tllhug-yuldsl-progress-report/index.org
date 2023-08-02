@@ -76,7 +76,7 @@ data YulCat a b where
   YulSGet :: forall a. YulVal a => YulCat ADDR a
   YulSPut :: forall a. YulVal a => YulCat (ADDR, a) ()
 #+end_src
-***  /YulDSL/ Can Be Implemented in Other Language
+***  /YulDSL/ Can Be Implemented in Other Languages
 - For "made in Rust"™ folks.
 - Compatible implementations of the DSL in different languages can be a foundation for an interoperable module system
   for them.
@@ -90,19 +90,19 @@ data YulCat a b where
 ** The Paper
 Bernardy, Jean-Philippe, and Arnaud Spiwack. "Evaluating linear functions to symmetric monoidal categories."
 ** Symmetric Monoidal Category & Its Wire Diagrams
-*** SMC is a formal language for such wiring diagram, notably with these "combinators"
+*** SMC is a formal language for such wiring diagrams, notably with these "combinators"
 [[file:smc-combinators.png]]
 *** An Example SMC Wire Diagram
 [[file:smc-example.png]]
 
 - This is also called "point-free style."
-- However, this categorical language is difficult for (normal) human brains.
+- However, this type of categorical language is difficult for (normal) human brains.
 *** Same Example But With Variables
 [[file:smc-example-with-variables.png]]
 
 - The "open semicolon" notation is akin to the "(,)" operator in Haskell.
-- The familiar Latin letters are so-called "variables" that allow human brains to "delimit" their thinking pattern, in
-  order to understand or construct programs "more naturally."
+- The familiar Latin letters are so-called "variables" that allow human brains to "delimit" their thinking pattern which
+  helps them to understand or construct programs "more naturally."
 ** Linear Functions to the Rescue
 *** Correspondence Between Linear Functions & SMC
 #+begin_quote
@@ -111,8 +111,8 @@ Szabo [1978, Ch. 3] or Benton [1995].
 #+end_quote
 *** "Frontend for human; mathematics as backend"
 #+attr_reveal: :frag (roll-in)
-- Linear functions are the "frontend language" human can naturally program with.
-- SMC is the "backend language" that is compositional; and compositionality is good for:
+- Linear functions is a "frontend language" human can naturally program with.
+- SMC is the "backend language" that is mathematical and compositional. Compositionality is good for:
   - program reusability,
   - /compositionally correct/ methodology (Conal Elliot) for program correctness,
   - etc.
@@ -185,6 +185,9 @@ rangeSum = defun "rangeSum" \(a :> b :> c) ->
   mkUnit a' & \(a', u) ->
   a' + ifThenElse (d <? c) (apfun rangeSum (d' :> b' :> c')) (yulConst 0 u)
 #+end_src
+
+- A non-linear functions sub-language to calculate these pure values may be more handy to write.
+- ~ifThenElse~ is suited to be used in conjunction with the ~RebindableSyntax~ extension.
 *** ERC20 Transfer Function
 #+begin_src haskell
 -- | ERC20 transfer function (no negative balance check for simplicity).
@@ -216,9 +219,24 @@ yol_module_spec: {package_path:}module_name{[symbol...,]}
 ** Demo
 !NOTE!: the work is still in its early stage.
 ** Other Approaches
-#+attr_reveal: :frag (roll-in)
-- Since SMC is well suited for visually programming your program formally, so does /YulDSL/.
-- Arrow and its ~proc~ sugar notation also offer a way of wiring computational graphs.
+*** Since SMC is well suited for visually programming your program formally, so does /YulDSL/, e.g.:
+  - block-based programming: https://blockell.netlify.app/
+  - https://code.world/blocks
+*** Arrow and its ~proc~ sugar notation also offer a way of wiring computational graphs:
+#+begin_src haskell
+ArrowPlus a => (<+>) :: a b c -> a b c -> a b c
+
+expr' = (proc x -> returnA -< x)
+        <+> (proc x -> do
+                symbol Plus -< ()
+                y <- term -< ()
+                expr' -< x + y)
+        <+> (proc x -> do
+                symbol Minus -< ()
+                y <- term -< ()
+                expr' -< x - y)
+#+end_src
+*** Other Categories
 - Traced monoidal category provides an additional notion of feedback over SMC.
 - /YulDSL/ has a richer structure than SMC, namely also cartesian closed.
   - Cartesian closed category (CCC) is correspondent to lambda-calculus, hence normal Haskell function can even be

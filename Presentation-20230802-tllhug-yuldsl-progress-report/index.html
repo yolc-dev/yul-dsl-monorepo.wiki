@@ -57,25 +57,25 @@
 </aside>
 
 <section>
-<section id="slide-orgced5f2d">
-<h2 id="orgced5f2d">What You Will Hear About</h2>
+<section id="slide-orgefc93de">
+<h2 id="orgefc93de">What You Will Hear About</h2>
 <ul>
 <li class="fragment roll-in">What is <i>YulDSL</i> and why?</li>
 <li class="fragment roll-in">"Evaluating Linear Functions to Symmetric Monoidal Categories" ☠.</li>
-<li class="fragment roll-in">Linear Haskell in brief.</li>
+<li class="fragment roll-in">Linear Haskell overview.</li>
 <li class="fragment roll-in">What is <i>yolc</i>?</li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-orga687c67">
-<h2 id="orga687c67">YulDSL</h2>
-<div class="outline-text-2" id="text-orga687c67">
+<section id="slide-org18da0bc">
+<h2 id="org18da0bc">YulDSL</h2>
+<div class="outline-text-2" id="text-org18da0bc">
 </div>
 </section>
-<section id="slide-org449733b">
-<h3 id="org449733b">A DSL for Solidity/Yul</h3>
+<section id="slide-org5db6c07">
+<h3 id="org5db6c07">A DSL for Solidity/Yul</h3>
 <ul>
 <li class="fragment roll-in"><i>Yul</i> is an intermediate language designed to support different backends.</li>
 <li class="fragment roll-in">But for now, Yul is tightly coupled with <i>Solidity</i> as its frontend language and <i>EVM</i> (Ethereum Virtual Machine) as
@@ -84,13 +84,13 @@ its backend.</li>
 
 </ul>
 </section>
-<section id="slide-orge7de43f">
-<h3 id="orge7de43f"><i>YulDSL</i> as a Categorical Language</h3>
-<div class="outline-text-3" id="text-orge7de43f">
+<section id="slide-org991d8a8">
+<h3 id="org991d8a8"><i>YulDSL</i> as a Categorical Language</h3>
+<div class="outline-text-3" id="text-org991d8a8">
 </div>
 </section>
-<section id="slide-org7cee9e2">
-<h4 id="org7cee9e2">Definition of <i>Category</i></h4>
+<section id="slide-org937d89d">
+<h4 id="org937d89d">Definition of <i>Category</i></h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #5F7F5F;">-- </span><span style="color: #7F9F7F;">from 'base' library:</span>
@@ -116,11 +116,12 @@ its backend.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-orgc4ba8c1">
-<h4 id="orgc4ba8c1">Haskell Version of <i>YulDSL</i> (An eDSL, "e" as in Embedded)</h4>
+<section id="slide-org54a99fb">
+<h4 id="org54a99fb">Haskell Version of <i>YulDSL</i> (An eDSL, "e" as in Embedded)</h4>
 <div class="org-src-container">
 
-<pre  class="src src-haskell"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
+<pre  class="src src-haskell"   ><code trim><span style="color: #5F7F5F;">-- </span><span style="color: #7F9F7F;">(Only an excerpt)</span>
+<span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
 <span style="color: #5F7F5F;">-- </span><span style="color: #7F9F7F;">...</span>
   <span style="color: #7CB8BB;">YulId</span>   <span style="color: #DFAF8F;">::</span> <span style="color: #F0DFAF; font-weight: bold;">forall</span> a<span style="color: #DFAF8F;">.</span>       <span style="color: #7CB8BB;">YulO2</span> a a     <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> a a
   <span style="color: #7CB8BB;">YulComp</span> <span style="color: #DFAF8F;">::</span> <span style="color: #F0DFAF; font-weight: bold;">forall</span> a b c<span style="color: #DFAF8F;">.</span>   <span style="color: #7CB8BB;">YulO3</span> a b c   <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> c b <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> a c <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> a b
@@ -141,86 +142,87 @@ its backend.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-org032df77">
-<h4 id="org032df77"><i>YulDSL</i> Can Be Defined in Other Language</h4>
+<section id="slide-org2816fa7">
+<h4 id="org2816fa7"><i>YulDSL</i> Can Be Implemented in Other Languages</h4>
 <ul>
-<li>"It can be done in Rust."™</li>
-<li>Compatible implementations of the DSL in different language can be a foundation for an interoperable module system
-between them.</li>
+<li>For "made in Rust"™ folks.</li>
+<li>Compatible implementations of the DSL in different languages can be a foundation for an interoperable module system
+for them.</li>
 
 </ul>
 </section>
-<section id="slide-org99bf7e7">
-<h3 id="org99bf7e7">Motivation Behind <i>YulDSL</i></h3>
+<section id="slide-org5324925">
+<h3 id="org5324925">Motivation Behind <i>YulDSL</i></h3>
 <ol>
-<li class="fragment roll-in">Promote Haskell an advanced alternative to Solidity to build on EVM.</li>
+<li class="fragment roll-in">Promote Haskell as an advanced alternative to Solidity for building on EVM.</li>
 <li class="fragment roll-in">Making a case that we should build fewer new languages when some advanced language, such as Haskell, is well suited
 to provide eDSL to new problem domains.</li>
+<li class="fragment roll-in">Building smart contracts at <i>Superfluid</i> using <i>YulDSL</i>.</li>
 
 </ol>
 </section>
 </section>
 <section>
-<section id="slide-org8dbf915">
-<h2 id="org8dbf915">Linear Functions &amp; SMC</h2>
-<div class="outline-text-2" id="text-org8dbf915">
+<section id="slide-org04f9bc3">
+<h2 id="org04f9bc3">Linear Functions &amp; SMC</h2>
+<div class="outline-text-2" id="text-org04f9bc3">
 </div>
 </section>
-<section id="slide-org3ad999f">
-<h3 id="org3ad999f">The Paper</h3>
+<section id="slide-org75c4e00">
+<h3 id="org75c4e00">The Paper</h3>
 <p>
 Bernardy, Jean-Philippe, and Arnaud Spiwack. "Evaluating linear functions to symmetric monoidal categories."
 </p>
 </section>
-<section id="slide-org2eeccdc">
-<h3 id="org2eeccdc">Symmetric Monoidal Category &amp; Its Wire Diagrams</h3>
-<div class="outline-text-3" id="text-org2eeccdc">
+<section id="slide-orgefdb690">
+<h3 id="orgefdb690">Symmetric Monoidal Category &amp; Its Wire Diagrams</h3>
+<div class="outline-text-3" id="text-orgefdb690">
 </div>
 </section>
-<section id="slide-org30921d9">
-<h4 id="org30921d9">SMC is a formal language for such wiring diagram "combinators"</h4>
+<section id="slide-orgad49f5d">
+<h4 id="orgad49f5d">SMC is a formal language for such wiring diagrams, notably with these "combinators"</h4>
 
-<div id="org809502d" class="figure">
+<div id="org3257509" class="figure">
 <p><img src="smc-combinators.png" alt="smc-combinators.png" />
 </p>
 </div>
 </section>
-<section id="slide-org95ac993">
-<h4 id="org95ac993">A Example SMC Wire Diagram</h4>
+<section id="slide-orgff700ab">
+<h4 id="orgff700ab">An Example SMC Wire Diagram</h4>
 
-<div id="org54df079" class="figure">
-<p><a href="smc-example.png"><img src="smc-example.png" alt="smc-example.png" /></a>
+<div id="org1f96728" class="figure">
+<p><img src="smc-example.png" alt="smc-example.png" />
 </p>
 </div>
 
 <ul>
-<li>This is also called "point-free style".</li>
-<li>However this categorical language is really hard for (normal) human brains.</li>
+<li>This is also called "point-free style."</li>
+<li>However, this type of categorical language is difficult for (normal) human brains.</li>
 
 </ul>
 </section>
-<section id="slide-org27dc20e">
-<h4 id="org27dc20e">Same Example But With Variables</h4>
+<section id="slide-orgb8175ff">
+<h4 id="orgb8175ff">Same Example But With Variables</h4>
 
-<div id="org8e24a92" class="figure">
+<div id="org2e4b38f" class="figure">
 <p><img src="smc-example-with-variables.png" alt="smc-example-with-variables.png" />
 </p>
 </div>
 
 <ul>
-<li>The "open semicolon" notation is akin to what "(,)" is in Haskell.</li>
-<li>The familiar Latin letters are so-called "variables" that allow human brain to "delimit" its thinking patterns, in
-order to understand or construct such program "more naturally."</li>
+<li>The "open semicolon" notation is akin to the "(,)" operator in Haskell.</li>
+<li>The familiar Latin letters are so-called "variables" that allow human brains to "delimit" their thinking pattern which
+helps them to understand or construct programs "more naturally."</li>
 
 </ul>
 </section>
-<section id="slide-org83f210e">
-<h3 id="org83f210e">Linear Functions to the Rescue</h3>
-<div class="outline-text-3" id="text-org83f210e">
+<section id="slide-org68a113f">
+<h3 id="org68a113f">Linear Functions to the Rescue</h3>
+<div class="outline-text-3" id="text-org68a113f">
 </div>
 </section>
-<section id="slide-org1a6fd63">
-<h4 id="org1a6fd63">Correspondence Between Linear Functions &amp; SMC</h4>
+<section id="slide-org7533d6d">
+<h4 id="org7533d6d">Correspondence Between Linear Functions &amp; SMC</h4>
 <blockquote >
 <p>
 Indeed, every linear function can be interpreted in terms of an smc. This is a well known fact, proven for example by
@@ -228,11 +230,11 @@ Szabo [1978, Ch. 3] or Benton [1995].
 </p>
 </blockquote>
 </section>
-<section id="slide-orgc84da2a">
-<h4 id="orgc84da2a">"Frontend for Human, Mathematics as Backend"</h4>
+<section id="slide-org3d1ef25">
+<h4 id="org3d1ef25">"Frontend for human; mathematics as backend"</h4>
 <ul>
-<li class="fragment roll-in">Linear functions are the "frontend language" human can naturally program with.</li>
-<li class="fragment roll-in">SMC is the "backend language" that is compositional; and compositionality is good for:
+<li class="fragment roll-in">Linear functions is a "frontend language" human can naturally program with.</li>
+<li class="fragment roll-in">SMC is the "backend language" that is mathematical and compositional. Compositionality is good for:
 <ul>
 <li>program reusability,</li>
 <li><i>compositionally correct</i> methodology (Conal Elliot) for program correctness,</li>
@@ -244,32 +246,32 @@ Szabo [1978, Ch. 3] or Benton [1995].
 </section>
 </section>
 <section>
-<section id="slide-org069ae77">
-<h2 id="org069ae77">Linear Haskell</h2>
-<div class="outline-text-2" id="text-org069ae77">
+<section id="slide-orgdd7ce61">
+<h2 id="orgdd7ce61">Linear Haskell</h2>
+<div class="outline-text-2" id="text-orgdd7ce61">
 </div>
 </section>
-<section id="slide-org9912bf3">
-<h3 id="org9912bf3"><code>-XLinearTypes</code></h3>
+<section id="slide-org48191b4">
+<h3 id="org48191b4"><code>-XLinearTypes</code></h3>
 <blockquote >
 <p>
 A function f is linear if: when its result is consumed exactly once, then its argument is consumed exactly once.
 </p>
 </blockquote>
 <ul>
-<li>linearity over the arrow: <code>%1 -&gt;</code></li>
-<li>Linear polymorphism: <code>forall w. a %w -&gt; b</code></li>
-<li>Status: experimental and with limitations.</li>
+<li>linearity over the arrow: <code>a %1 -&gt;</code></li>
+<li>Linear polymorphism: <code>forall a b w. a %w -&gt; b</code></li>
+<li>Status: experimental and has limitations.</li>
 
 </ul>
 </section>
-<section id="slide-orgb656d86">
-<h3 id="orgb656d86">Relevant Libraries</h3>
-<div class="outline-text-3" id="text-orgb656d86">
+<section id="slide-orgb9ea649">
+<h3 id="orgb9ea649">Relevant Libraries</h3>
+<div class="outline-text-3" id="text-orgb9ea649">
 </div>
 </section>
-<section id="slide-org916dc99">
-<h4 id="org916dc99">linear-base</h4>
+<section id="slide-org0f2e975">
+<h4 id="org0f2e975">linear-base</h4>
 <ul>
 <li><code>Prelude.Linear</code> as a linear replacement for <code>Prelude</code>.</li>
 <li>Additional primitives specific for programming linear functions: <code>Consumable</code>, <code>Moveable</code>, <code>Unrestricted</code>, etc.</li>
@@ -277,8 +279,8 @@ A function f is linear if: when its result is consumed exactly once, then its ar
 
 </ul>
 </section>
-<section id="slide-orgfe89643">
-<h4 id="orgfe89643">linear-smc</h4>
+<section id="slide-org41fe4dc">
+<h4 id="org41fe4dc">linear-smc</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #9FC59F;">-- | A port represents an input or an output of type @a@ of a morphism in the SMC.</span>
@@ -297,8 +299,8 @@ A function f is linear if: when its result is consumed exactly once, then its ar
 </code></pre>
 </div>
 </section>
-<section id="slide-org4b9a15d">
-<h3 id="org4b9a15d">An Demo:  In-place QuickSort</h3>
+<section id="slide-org1dbd99d">
+<h3 id="org1dbd99d">An Demo:  In-place QuickSort</h3>
 <p>
 <a href="linear-haskell-demo.hs">linear-haskell-demo.hs</a>
 </p>
@@ -309,18 +311,18 @@ A function f is linear if: when its result is consumed exactly once, then its ar
 </section>
 </section>
 <section>
-<section id="slide-org0ee39d3">
-<h2 id="org0ee39d3">YOLC: A Frontend for YulDSL</h2>
-<div class="outline-text-2" id="text-org0ee39d3">
+<section id="slide-org136a01e">
+<h2 id="org136a01e">YOLC: A Frontend for YulDSL</h2>
+<div class="outline-text-2" id="text-org136a01e">
 </div>
 </section>
-<section id="slide-org76e3e82">
-<h3 id="org76e3e82">Using Linear Haskell &amp; SMC</h3>
-<div class="outline-text-3" id="text-org76e3e82">
+<section id="slide-org4d7c611">
+<h3 id="org4d7c611">Using Linear Haskell &amp; SMC</h3>
+<div class="outline-text-3" id="text-org4d7c611">
 </div>
 </section>
-<section id="slide-orgba3d785">
-<h4 id="orgba3d785">The linear-smc Playbook</h4>
+<section id="slide-org6fd399a">
+<h4 id="org6fd399a">The linear-smc Playbook</h4>
 <ol>
 <li>Define your DSL as a categorical language.</li>
 <li><p>
@@ -351,8 +353,8 @@ Define SMC instances for your DSL:
 
 </ol>
 </section>
-<section id="slide-orgdde46af">
-<h4 id="orgdde46af">A Short Example</h4>
+<section id="slide-orge295d78">
+<h4 id="orge295d78">A Short Example</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">rangeSum</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">Fn</span> (<span style="color: #7CB8BB;">UINT256</span> <span style="color: #7CB8BB;">:&gt;</span> <span style="color: #7CB8BB;">UINT256</span> <span style="color: #7CB8BB;">:&gt;</span> <span style="color: #7CB8BB;">UINT256</span>) <span style="color: #7CB8BB;">UINT256</span>
@@ -365,9 +367,15 @@ Define SMC instances for your DSL:
   a' <span style="color: #DFAF8F;">+</span> ifThenElse (d <span style="color: #DFAF8F;">&lt;?</span> c) (apfun rangeSum (d' <span style="color: #7CB8BB;">:&gt;</span> b' <span style="color: #7CB8BB;">:&gt;</span> c')) (yulConst 0 u)
 </code></pre>
 </div>
+
+<ul>
+<li>A non-linear functions sub-language to calculate these pure values may be more handy to write.</li>
+<li><code>ifThenElse</code> is suited to be used in conjunction with the <code>RebindableSyntax</code> extension.</li>
+
+</ul>
 </section>
-<section id="slide-org12f2287">
-<h4 id="org12f2287">ERC20 Transfer Function</h4>
+<section id="slide-orgfe752f0">
+<h4 id="orgfe752f0">ERC20 Transfer Function</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #9FC59F;">-- | ERC20 transfer function (no negative balance check for simplicity).</span>
@@ -382,9 +390,9 @@ Define SMC instances for your DSL:
 </code></pre>
 </div>
 </section>
-<section id="slide-org5d37555">
-<h4 id="org5d37555">Command Line</h4>
-<pre class="example" id="org97540b4">
+<section id="slide-org786fbe3">
+<h4 id="org786fbe3">Command Line</h4>
+<pre class="example" id="org499a1cf">
 nix-shell$ yolc -h
 yolc, the YulDSL commandline transpiler.
 
@@ -400,19 +408,48 @@ yol_module_spec: {package_path:}module_name{[symbol...,]}
         3) and default symbol is 'defsym' (TODO, use object instead).
 </pre>
 </section>
-<section id="slide-org3bf32d9">
-<h3 id="org3bf32d9">Demo</h3>
+<section id="slide-orgf87beea">
+<h3 id="orgf87beea">Demo</h3>
 <p>
 !NOTE!: the work is still in its early stage.
 </p>
 </section>
-<section id="slide-orgaaab985">
-<h3 id="orgaaab985">Other Approaches</h3>
+<section id="slide-orgc0bdc46">
+<h3 id="orgc0bdc46">Other Approaches</h3>
+<div class="outline-text-3" id="text-orgc0bdc46">
+</div>
+</section>
+<section id="slide-orgbb6d1ad">
+<h4 id="orgbb6d1ad">Since SMC is well suited for visually programming your program formally, so does <i>YulDSL</i>, e.g.:</h4>
 <ul>
-<li class="fragment roll-in">Since SMC is well suited for visually programming your program formally, so does YulDSL.</li>
-<li class="fragment roll-in">Arrow and its <code>proc</code> sugar notation also offer a way of wiring computational graphs.</li>
-<li class="fragment roll-in">Traced monoidal category provides an additional notion of feedback over SMC.</li>
-<li class="fragment roll-in"><i>YulDSL</i> has a richer structure than SMC, namely also cartesian closed.
+<li>block-based programming: <a href="https://blockell.netlify.app/">https://blockell.netlify.app/</a></li>
+<li><a href="https://code.world/blocks">https://code.world/blocks</a></li>
+
+</ul>
+</section>
+<section id="slide-org56ec619">
+<h4 id="org56ec619">Arrow and its <code>proc</code> sugar notation also offer a way of wiring computational graphs:</h4>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #7CB8BB;">ArrowPlus</span> a <span style="color: #DFAF8F;">=&gt;</span> (<span style="color: #DFAF8F;">&lt;+&gt;</span>) <span style="color: #DFAF8F;">::</span> a b c <span style="color: #DFAF8F;">-&gt;</span> a b c <span style="color: #DFAF8F;">-&gt;</span> a b c
+
+<span style="color: #93E0E3;">expr'</span> <span style="color: #DFAF8F;">=</span> (<span style="color: #F0DFAF; font-weight: bold;">proc</span> x <span style="color: #DFAF8F;">-&gt;</span> returnA <span style="color: #DFAF8F;">-&lt;</span> x)
+        <span style="color: #DFAF8F;">&lt;+&gt;</span> (<span style="color: #F0DFAF; font-weight: bold;">proc</span> x <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #F0DFAF; font-weight: bold;">do</span>
+                symbol <span style="color: #7CB8BB;">Plus</span> <span style="color: #DFAF8F;">-&lt;</span> <span style="color: #7CB8BB;">()</span>
+                y <span style="color: #DFAF8F;">&lt;-</span> term <span style="color: #DFAF8F;">-&lt;</span> <span style="color: #7CB8BB;">()</span>
+                expr' <span style="color: #DFAF8F;">-&lt;</span> x <span style="color: #DFAF8F;">+</span> y)
+        <span style="color: #DFAF8F;">&lt;+&gt;</span> (<span style="color: #F0DFAF; font-weight: bold;">proc</span> x <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #F0DFAF; font-weight: bold;">do</span>
+                symbol <span style="color: #7CB8BB;">Minus</span> <span style="color: #DFAF8F;">-&lt;</span> <span style="color: #7CB8BB;">()</span>
+                y <span style="color: #DFAF8F;">&lt;-</span> term <span style="color: #DFAF8F;">-&lt;</span> <span style="color: #7CB8BB;">()</span>
+                expr' <span style="color: #DFAF8F;">-&lt;</span> x <span style="color: #DFAF8F;">-</span> y)
+</code></pre>
+</div>
+</section>
+<section id="slide-org05c6dc7">
+<h4 id="org05c6dc7">Other Categories</h4>
+<ul>
+<li>Traced monoidal category provides an additional notion of feedback over SMC.</li>
+<li><i>YulDSL</i> has a richer structure than SMC, namely also cartesian closed.
 <ul>
 <li>Cartesian closed category (CCC) is correspondent to lambda-calculus, hence normal Haskell function can even be
 translated to CCC.</li>
@@ -423,16 +460,18 @@ production-readiness, it is harder to set it up.</li>
 
 </ul>
 </section>
-<section id="slide-orgecff1dc">
-<h3 id="orgecff1dc">What's Next for YulDSL &amp; YOLC?</h3>
-<p>
-Ship it!
-</p>
+<section id="slide-org6301459">
+<h3 id="org6301459">What's Next for YulDSL &amp; YOLC?</h3>
+<ul>
+<li>Feature complete.</li>
+<li>Ship it!</li>
+
+</ul>
 </section>
 </section>
 <section>
-<section id="slide-org7b2af35">
-<h2 id="org7b2af35">Thank You</h2>
+<section id="slide-orgdf99d41">
+<h2 id="orgdf99d41">Thank You</h2>
 <p>
 Slides available from the wiki area of the <a href="https://github.com/hellwolf/yul-dsl-monorepo/wiki">yul-dsl-monorepo</a> by searching "yuldsl progress".
 </p>
