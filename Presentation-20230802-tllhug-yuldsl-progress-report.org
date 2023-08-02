@@ -218,7 +218,7 @@ erc20_transfer = defun "transfer" \(from :> to :> amount) ->
         erc20_balance_storage to <== balance + amount)) &
   yulConst true
 #+end_src
-*** Command Line
+*** ~yolc~ command line interface
 #+begin_example
 nix-shell$ yolc -h
 yolc, the YulDSL commandline transpiler.
@@ -234,6 +234,31 @@ yol_module_spec: {package_path:}module_name{[symbol...,]}
         2) default package_path is current working directory (/home/hellwolf/Projects/my/yul-dsl-monorepo),
         3) and default symbol is 'defsym' (TODO, use object instead).
 #+end_example
+*** Full Pipeline
+#+begin_src plantuml :file yolc-pipeline.png
+artifact "YulDSL in Haskell" as hsyuldsl
+artifact "YulDSL in Rust :D" as rsyuldsl
+artifact "Visual Block for YulDSL" as vbyuldsl
+agent yolc
+artifact "Yul code" as yulcode
+agent solc
+artifact "EVM Bytecode" as evmbin
+agent forge
+artifact "EVM Network Instance" as evmnetwork
+hsyuldsl -down-> yolc : Compilile to YulDSL
+rsyuldsl -down-> yolc : Compilile to YulDSL
+vbyuldsl -down-> yolc : Editing YulDSL visually
+yolc     -down-> yulcode : Code generation
+yulcode  -down-> solc : Pass yul to solc
+solc     -down-> evmbin: Compile yul to binary
+evmbin   -down-> forge : Pass to foundry
+forge    -down-> evmnetwork : Use foundry to deploy the binary
+#+end_src
+
+/RESULTS:/
+
+[[Presentation-20230802-tllhug-yuldsl-progress-report/yolc-pipeline.png]]
+
 ** Demo
 !NOTE!: the work is still in its early stage.
 * Other Approaches
