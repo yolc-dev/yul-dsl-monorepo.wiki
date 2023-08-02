@@ -218,11 +218,11 @@ yol_module_spec: {package_path:}module_name{[symbol...,]}
 #+end_example
 ** Demo
 !NOTE!: the work is still in its early stage.
-** Other Approaches
-*** Since SMC is well suited for visually programming your program formally, so does /YulDSL/, e.g.:
+* Other Approaches
+** Since SMC is well suited for visually programming your program formally, so does /YulDSL/, e.g.:
   - block-based programming: https://blockell.netlify.app/
   - https://code.world/blocks
-*** Arrow and its ~proc~ sugar notation also offer a way of wiring computational graphs:
+** Arrow and its ~proc~ sugar notation also offer a way of wiring computational graphs:
 #+begin_src haskell
 ArrowPlus a => (<+>) :: a b c -> a b c -> a b c
 
@@ -236,7 +236,7 @@ expr' = (proc x -> returnA -< x)
                 y <- term -< ()
                 expr' -< x - y)
 #+end_src
-*** Other Categories
+** Other Categories
 - Traced monoidal category provides an additional notion of feedback over SMC.
 - /YulDSL/ has a richer structure than SMC, namely also cartesian closed.
   - Cartesian closed category (CCC) is correspondent to lambda-calculus, hence normal Haskell function can even be
