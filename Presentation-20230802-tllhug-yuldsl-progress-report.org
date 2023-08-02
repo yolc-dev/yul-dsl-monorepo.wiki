@@ -5,8 +5,8 @@
 <a href="https://orgmode.org/">
   <img class="badge" src="https://img.shields.io/badge/Made_with-Org_Mode-nil">
 </a>
-<a href="https://github.com/bastibe/org-static-blog">
-  <img class="badge" src="https://img.shields.io/badge/Made_with-org--static--blog-nil">
+<a href="https://github.com/yjwen/org-reveal">
+  <img class="badge" src="https://img.shields.io/badge/Made_with-ox--reveal.el-nil">
 </a>
 #+end_html
 
@@ -39,7 +39,7 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/hel
 #+attr_reveal: :frag (roll-in)
 - What is /YulDSL/ and why?
 - "Evaluating Linear Functions to Symmetric Monoidal Categories" ☠.
-- Linear Haskell in brief.
+- Linear Haskell overview.
 - What is /yolc/?
 * YulDSL
 ** A DSL for Solidity/Yul
@@ -74,6 +74,7 @@ class Category k where
 #+end_src
 *** Haskell Version of /YulDSL/ (An eDSL, "e" as in Embedded)
 #+begin_src haskell
+-- (Only an excerpt)
 data YulCat a b where
 -- ...
   YulId   :: forall a.       YulO2 a a     => YulCat a a
@@ -93,13 +94,13 @@ data YulCat a b where
   YulSGet :: forall a. YulVal a => YulCat ADDR a
   YulSPut :: forall a. YulVal a => YulCat (ADDR, a) ()
 #+end_src
-***  /YulDSL/ Can Be Defined in Other Language
-- "It can be done in Rust."™
-- Compatible implementations of the DSL in different language can be a foundation for an interoperable module system
-  between them.
+***  /YulDSL/ Can Be Implemented in Other Language
+- For "made in Rust"™ folks.
+- Compatible implementations of the DSL in different languages can be a foundation for an interoperable module system
+  for them.
 ** Motivation Behind /YulDSL/
 #+attr_reveal: :frag (roll-in)
-1) Promote Haskell an advanced alternative to Solidity to build on EVM.
+1) Promote Haskell as an advanced alternative to Solidity for building on EVM.
 2) Making a case that we should build fewer new languages when some advanced language, such as Haskell, is well suited
    to provide eDSL to new problem domains.
 3) Building smart contracts at /Superfluid/ using /YulDSL/.
@@ -107,26 +108,26 @@ data YulCat a b where
 ** The Paper
 Bernardy, Jean-Philippe, and Arnaud Spiwack. "Evaluating linear functions to symmetric monoidal categories."
 ** Symmetric Monoidal Category & Its Wire Diagrams
-*** SMC is a formal language for such wiring diagram "combinators"
+*** SMC is a formal language for such wiring diagram, notably with these "combinators"
 [[Presentation-20230802-tllhug-yuldsl-progress-report/smc-combinators.png]]
-*** A Example SMC Wire Diagram
-[[Presentation-20230802-tllhug-yuldsl-progress-report/smc-example.png][file:smc-example.png]]
+*** An Example SMC Wire Diagram
+[[Presentation-20230802-tllhug-yuldsl-progress-report/smc-example.png]]
 
-- This is also called "point-free style".
-- However this categorical language is really hard for (normal) human brains.
+- This is also called "point-free style."
+- However, this categorical language is difficult for (normal) human brains.
 *** Same Example But With Variables
 [[Presentation-20230802-tllhug-yuldsl-progress-report/smc-example-with-variables.png]]
 
-- The "open semicolon" notation is akin to what "(,)" is in Haskell.
-- The familiar Latin letters are so-called "variables" that allow human brain to "delimit" its thinking patterns, in
-  order to understand or construct such program "more naturally."
+- The "open semicolon" notation is akin to the "(,)" operator in Haskell.
+- The familiar Latin letters are so-called "variables" that allow human brains to "delimit" their thinking pattern, in
+  order to understand or construct programs "more naturally."
 ** Linear Functions to the Rescue
 *** Correspondence Between Linear Functions & SMC
 #+begin_quote
 Indeed, every linear function can be interpreted in terms of an smc. This is a well known fact, proven for example by
 Szabo [1978, Ch. 3] or Benton [1995].
 #+end_quote
-*** "Frontend for Human, Mathematics as Backend"
+*** "Frontend for human; mathematics as backend"
 #+attr_reveal: :frag (roll-in)
 - Linear functions are the "frontend language" human can naturally program with.
 - SMC is the "backend language" that is compositional; and compositionality is good for:
@@ -138,9 +139,9 @@ Szabo [1978, Ch. 3] or Benton [1995].
 #+begin_quote
 A function f is linear if: when its result is consumed exactly once, then its argument is consumed exactly once.
 #+end_quote
-- linearity over the arrow: ~%1 ->~
-- Linear polymorphism: ~forall w. a %w -> b~
-- Status: experimental and with limitations.
+- linearity over the arrow: ~a %1 ->~
+- Linear polymorphism: ~forall a b w. a %w -> b~
+- Status: experimental and has limitations.
 ** Relevant Libraries
 *** linear-base
 - ~Prelude.Linear~ as a linear replacement for ~Prelude~.
@@ -234,7 +235,7 @@ yol_module_spec: {package_path:}module_name{[symbol...,]}
 !NOTE!: the work is still in its early stage.
 ** Other Approaches
 #+attr_reveal: :frag (roll-in)
-- Since SMC is well suited for visually programming your program formally, so does YulDSL.
+- Since SMC is well suited for visually programming your program formally, so does /YulDSL/.
 - Arrow and its ~proc~ sugar notation also offer a way of wiring computational graphs.
 - Traced monoidal category provides an additional notion of feedback over SMC.
 - /YulDSL/ has a richer structure than SMC, namely also cartesian closed.
@@ -243,6 +244,7 @@ yol_module_spec: {package_path:}module_name{[symbol...,]}
   - There are various compiling to categories projects. The most notable one is from Conal Elliott. But due to the
     production-readiness, it is harder to set it up.
 ** What's Next for YulDSL & YOLC?
-Ship it!
+- Feature complete.
+- Ship it!
 * Thank You
 Slides available from the wiki area of the [[https://github.com/hellwolf/yul-dsl-monorepo/wiki][yul-dsl-monorepo]] by searching "yuldsl progress".
