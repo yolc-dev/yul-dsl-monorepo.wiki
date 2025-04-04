@@ -66,11 +66,7 @@ object "Contract1" {
                 case 1 { result := mul(base, result) }
             }
         }
-
-        power
     }
-}
-    // ...
 }
   #+end_src
 ** /YulDSL/ as a Categorical Language
@@ -128,7 +124,7 @@ data YulCat a b where
 1) Promote Haskell as a safe alternative to Solidity for building on EVM. Why Haskell?
    * Leverage its strong type system, tooling and library ecosystem.
    * Interopable with Agda, a language suited for writing smart contracts the correctness-by-construction way.
-2) Making a case that we should build fewer new languages when some mature language, such as Haskell, is well suited
+2) Making a case that we should build fewer new languages when some mature language, such as Haskell, that is well suited
    to provide eDSL to new problem domains.
 3) Building smart contracts at /Superfluid/ using /YulDSL/.
 * Linear Functions & SMC
