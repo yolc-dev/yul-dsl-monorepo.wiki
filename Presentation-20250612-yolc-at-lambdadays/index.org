@@ -53,7 +53,7 @@ data YulCat eff a b where
   YulApply :: YulO2 a b   => YulCat eff (YulExp eff a b ⊗ a) b
   YulCurry :: YulO3 a b c => YulCat eff (a ⊗ b) c -> YulCat eff a (YulExp eff b c)
 #+end_src
-*** Other Non-Categorical to Make It Useful
+*** Other Non-Categorical "Verbs" to Make It Useful
 #+begin_src haskell
   -- ^ Call an external contract at the address along with a possible msgValue.
   YulCall :: (YulO2 a b , AssertNonPureEffect eff) =>
