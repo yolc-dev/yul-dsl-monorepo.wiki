@@ -82,27 +82,15 @@ yulIfThenElse c a b = YulSwitch (c >.> yulSafeCast) [(1, a), (0, b)] yulRevert
   - It also gives a false sense of working with "variables" as in Haskell, which it is not. Generally, "Sharing is
     tricky in embedded DSL, since host aliasing may correspond to copying of the underlying objects rather than their
     sharing."
-*** Var Sharing Example
+*** Lack of Sharing Example:
   #+begin_src haskell
 varNoSharing :: PureFn (U256 -> U256 -> U256 -> U256)
 varNoSharing = $fn \a b c ->
   let z = a + b * c in z * z
-
-varSharingL :: PureFn (U256 -> U256 -> U256 -> U256)
-varSharingL = $lfn $ yulports'pp
-  \a b c ->
-  let z = a + b * c in dup'l z & uncurry (*) -- (z1, z2) -> z1 * z2
   #+end_src
 
-#+REVEAL_HTML: <div class="left">
 #+-ATTR_HTML: :width 20%
 [[file:images/varNoSharing.png]]
-#+REVEAL_HTML: </div>
-
-#+REVEAL_HTML: <div class="right">
-#+-ATTR_HTML: :width 20%
-[[file:images/varSharingL.png]]
-#+REVEAL_HTML: </div>
 ** Haskell Code to Category: "Evaluating Linear Functions to Symmetric Monoidal Categories."
 #+begin_src haskell
 encode :: (a ~> b) -> (forall r. YulO1 r => P k r a ⊸ P k r b)
@@ -116,6 +104,17 @@ decode :: (forall r. YulO1 r => P k r a ⊸ P k r b) -> (a ~> b)
 - **Cons**
  - Working with linear types is taxing due to its ergonomics. More importantly, it is not necessary for the use case
    here, since we are not dealing with resources that need uniqueness.
+
+*** Sharing With LinearTypes
+  #+begin_src haskell
+varSharingL :: PureFn (U256 -> U256 -> U256 -> U256)
+varSharingL = $lfn $ yulports'pp
+  \a b c ->
+  let z = a + b * c in dup'l z & uncurry (*) -- (z1, z2) -> z1 * z2
+  #+end_src
+
+#+-ATTR_HTML: :width 20%
+[[file:images/varSharingL.png]]
 ** Experiment: LinearTypes For Temporal Logic
 (I don't really know what I am talking about, please help!)
 
