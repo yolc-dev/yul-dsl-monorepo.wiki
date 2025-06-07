@@ -1,5 +1,6 @@
 ORG_FILES = \
 	Presentation-20230802-tllhug-yuldsl-progress-report.org \
+	Presentation-20250612-yolc-at-lambdadays.org
 
 build: build-org-files
 

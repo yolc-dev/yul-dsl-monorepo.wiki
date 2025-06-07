@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Yolc - Embedding Smart Contracts in Haskell</title>
+<meta name="author" content="Miao (@hellwolf), Superfluid Protocol"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/presentation-dark.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide"><h1 class="title">Yolc - Embedding Smart Contracts in Haskell</h1><p class="subtitle"></p>
+<h2 class="author">Miao (@hellwolf), Superfluid Protocol</h2>
+</section>
+<aside class="notes">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-right">Date</td>
+<td class="org-left">Notes</td>
+</tr>
+
+<tr>
+<td class="org-right">2025-06-07</td>
+<td class="org-left">ZuriHac 2025 project pitch.</td>
+</tr>
+</tbody>
+</table>
+
+</aside>
+<section>
+<section id="slide-org605b603">
+<h2 id="org605b603">Motivation</h2>
+<ul>
+<li>Bring Haskell's type system to the world of Ethereum smart contracts.</li>
+<li>Experiment with LinearTypes to encode some forms of temporal logic.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org8305afd">
+<h2 id="org8305afd">Quick Demo</h2>
+<div class="outline-text-2" id="text-org8305afd">
+</div>
+</section>
+<section id="slide-orgc101a21">
+<h3 id="orgc101a21">Integrated With Ethereum Toolchain End-to-end</h3>
+<ul>
+<li>It works with <i>foundry</i>, a popular development tool for Ethereum.</li>
+<li>(demo) test Haskell generated code in foundry.</li>
+
+</ul>
+</section>
+<section id="slide-org2bd4a92">
+<h3 id="org2bd4a92">Data Versioning using LinearTypes.</h3>
+<ul>
+<li>It is a simple case of "temporal logic" that has real-world use cases.</li>
+<li>(demo) ERC20 mint function.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgc9a9fe6">
+<h2 id="orgc9a9fe6">Approach</h2>
+<div class="outline-text-2" id="text-orgc9a9fe6">
+</div>
+</section>
+<section id="slide-orgc0665d0">
+<h3 id="orgc0665d0">Haskell Code ↝ Category (YulCat) ↝ Yul | GraphViz | &#x2026;</h3>
+<ul>
+<li>(demo) Print yul code and preview with GraphViz in a GHCi session.</li>
+
+</ul>
+</section>
+<section id="slide-org19ef7e6">
+<h4 id="org19ef7e6">"YulCat" is a GADT and a Category That Compose:</h4>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
+  <span style="color: #5F7F5F;">-- </span><span style="color: #7F9F7F;">...</span>
+  <span style="color: #7CB8BB;">YulId</span>   <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO1</span> a     <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a a
+  <span style="color: #7CB8BB;">YulComp</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO3</span> a b c <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff c b <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a c <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a b
+  <span style="color: #5F7F5F;">-- </span><span style="color: #7F9F7F;">...</span>
+</code></pre>
+</div>
+</section>
+<section id="slide-org6f0d054">
+<h4 id="org6f0d054">"YulCat" Are These Categories:</h4>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim>  <span style="color: #9FC59F;">-- ** Symmetric Monoidal Category</span>
+  <span style="color: #7CB8BB;">YulProd</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO4</span> a b c d <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff c d <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (a <span style="color: #DFAF8F;">&#8855;</span> c) (b <span style="color: #DFAF8F;">&#8855;</span> d)
+  <span style="color: #7CB8BB;">YulSwap</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO2</span> a b     <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (a <span style="color: #DFAF8F;">&#8855;</span> b) (b <span style="color: #DFAF8F;">&#8855;</span> a)
+  <span style="color: #9FC59F;">-- ** Cartesian Category</span>
+  <span style="color: #7CB8BB;">YulFork</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO3</span> a b c <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a c <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a (b <span style="color: #DFAF8F;">&#8855;</span> c)
+  <span style="color: #7CB8BB;">YulExl</span>  <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO2</span> a b   <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (a <span style="color: #DFAF8F;">&#8855;</span> b) a
+  <span style="color: #7CB8BB;">YulExr</span>  <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO2</span> a b   <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (a <span style="color: #DFAF8F;">&#8855;</span> b) b
+  <span style="color: #7CB8BB;">YulDis</span>  <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO1</span> a     <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a <span style="color: #7CB8BB;">()</span>
+  <span style="color: #7CB8BB;">YulDup</span>  <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO1</span> a     <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a (a <span style="color: #DFAF8F;">&#8855;</span> a)
+  <span style="color: #9FC59F;">-- ** Cartesian Closed</span>
+  <span style="color: #7CB8BB;">YulApply</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO2</span> a b   <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (<span style="color: #7CB8BB;">YulExp</span> eff a b <span style="color: #DFAF8F;">&#8855;</span> a) b
+  <span style="color: #7CB8BB;">YulCurry</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">YulO3</span> a b c <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (a <span style="color: #DFAF8F;">&#8855;</span> b) c <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff a (<span style="color: #7CB8BB;">YulExp</span> eff b c)
+</code></pre>
+</div>
+</section>
+<section id="slide-org3a1c1ad">
+<h4 id="org3a1c1ad">Other Non-Categorical to Make It Useful</h4>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim>  <span style="color: #9FC59F;">-- ^ Call an external contract at the address along with a possible msgValue.</span>
+  <span style="color: #7CB8BB;">YulCall</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO2</span> a b , <span style="color: #7CB8BB;">AssertNonPureEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
+    <span style="color: #7CB8BB;">Selector</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (<span style="color: #7CB8BB;">CallParams</span>, a) b
+  <span style="color: #9FC59F;">-- ^ Get storage word.</span>
+  <span style="color: #7CB8BB;">YulSGet</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO1</span> a, <span style="color: #7CB8BB;">ABIWordValue</span> a , <span style="color: #7CB8BB;">AssertNonPureEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
+    <span style="color: #7CB8BB;">YulCat</span> eff <span style="color: #7CB8BB;">B32</span> a
+  <span style="color: #9FC59F;">-- ^ Put storage word.</span>
+  <span style="color: #7CB8BB;">YulSPut</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO1</span> a, <span style="color: #7CB8BB;">ABIWordValue</span> a, <span style="color: #7CB8BB;">AssertOmniEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
+    <span style="color: #7CB8BB;">YulCat</span> eff (<span style="color: #7CB8BB;">B32</span>, a) <span style="color: #7CB8BB;">()</span>
+</code></pre>
+</div>
+</section>
+<section id="slide-org2378f10">
+<h4 id="org2378f10">Yul is a IR.</h4>
+<ul>
+<li>Solidity compiler (solc) can compile Yul to Ethereum virtual machine bytecode.</li>
+
+</ul>
+</section>
+<section id="slide-org27937e3">
+<h3 id="org27937e3">Haskell Code to Category: Provide functions that work with <code>YulCat(-, a)</code></h3>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #9FC59F;">-- | Helper function for if-then-else expression in yul.</span>
+<span style="color: #93E0E3;">yulIfThenElse</span> <span style="color: #DFAF8F;">::</span> <span style="color: #F0DFAF; font-weight: bold;">forall</span> eff b r<span style="color: #DFAF8F;">.</span> <span style="color: #7CB8BB;">YulO2</span> b r <span style="color: #DFAF8F;">=&gt;</span>
+  <span style="color: #7CB8BB;">YulCat</span> eff r <span style="color: #7CB8BB;">BOOL</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff r b <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff r b <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff r b
+<span style="color: #93E0E3;">yulIfThenElse</span> c a b <span style="color: #DFAF8F;">=</span> <span style="color: #7CB8BB;">YulSwitch</span> (c <span style="color: #DFAF8F;">&gt;.&gt;</span> yulSafeCast) [(1, a), (0, b)] yulRevert
+</code></pre>
+</div>
+
+<ul>
+<li><b><b>Pros</b></b>
+<ul>
+<li>Working directly with objects in the categories allows you to forget about the categories under the hood.</li>
+
+</ul></li>
+
+<li><b><b>Cons</b></b>
+<ul>
+<li>It also gives a false sense of working with "variables" as in Haskell, which it is not. Generally, "Sharing is
+tricky in embedded DSL, since host aliasing may correspond to copying of the underlying objects rather than their
+sharing."</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-orgb779087">
+<h4 id="orgb779087">Var Sharing Example</h4>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">varNoSharing</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">PureFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
+<span style="color: #93E0E3;">varNoSharing</span> <span style="color: #DFAF8F;">=</span> <span style="color: #DFAF8F;">$</span>fn <span style="color: #DFAF8F;">\</span>a b c <span style="color: #DFAF8F;">-&gt;</span>
+  <span style="color: #F0DFAF; font-weight: bold;">let</span> z <span style="color: #DFAF8F;">=</span> a <span style="color: #DFAF8F;">+</span> b <span style="color: #DFAF8F;">*</span> c <span style="color: #F0DFAF; font-weight: bold;">in</span> z <span style="color: #DFAF8F;">*</span> z
+
+<span style="color: #93E0E3;">varSharingL</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">PureFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
+<span style="color: #93E0E3;">varSharingL</span> <span style="color: #DFAF8F;">=</span> <span style="color: #DFAF8F;">$</span>lfn <span style="color: #DFAF8F;">$</span> yulports'pp
+  <span style="color: #DFAF8F;">\</span>a b c <span style="color: #DFAF8F;">-&gt;</span>
+  <span style="color: #F0DFAF; font-weight: bold;">let</span> z <span style="color: #DFAF8F;">=</span> a <span style="color: #DFAF8F;">+</span> b <span style="color: #DFAF8F;">*</span> c <span style="color: #F0DFAF; font-weight: bold;">in</span> dup'l z <span style="color: #DFAF8F;">&amp;</span> uncurry (<span style="color: #DFAF8F;">*</span>) <span style="color: #5F7F5F;">-- </span><span style="color: #7F9F7F;">(z1, z2) -&gt; z1 * z2</span>
+</code></pre>
+</div>
+
+<div class="left">
+
+<div id="org251b2c4" class="figure">
+<p><img src="images/varNoSharing.png" alt="varNoSharing.png" />
+</p>
+</div>
+</div>
+
+<div class="right">
+
+<div id="orgf0f25ce" class="figure">
+<p><img src="images/varSharingL.png" alt="varSharingL.png" />
+</p>
+</div>
+</div>
+</section>
+<section id="slide-orgc578ee0">
+<h3 id="orgc578ee0">Haskell Code to Category: "Evaluating Linear Functions to Symmetric Monoidal Categories."</h3>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">encode</span> <span style="color: #DFAF8F;">::</span> (a <span style="color: #DFAF8F;">~&gt;</span> b) <span style="color: #DFAF8F;">-&gt;</span> (<span style="color: #F0DFAF; font-weight: bold;">forall</span> r<span style="color: #DFAF8F;">.</span> <span style="color: #7CB8BB;">YulO1</span> r <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">P</span> k r a <span style="color: #DFAF8F;">&#8888;</span> <span style="color: #7CB8BB;">P</span> k r b)
+<span style="color: #93E0E3;">decode</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #F0DFAF; font-weight: bold;">forall</span> r<span style="color: #DFAF8F;">.</span> <span style="color: #7CB8BB;">YulO1</span> r <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">P</span> k r a <span style="color: #DFAF8F;">&#8888;</span> <span style="color: #7CB8BB;">P</span> k r b) <span style="color: #DFAF8F;">-&gt;</span> (a <span style="color: #DFAF8F;">~&gt;</span> b)
+</code></pre>
+</div>
+
+<ul>
+<li><b><b>Pros</b></b>
+<ul>
+<li>It paves the way for encoding some temporal logic.</li>
+<li>It solves the "sharing" issue for free by applying the explicit "dup" from the SMC category.</li>
+
+</ul></li>
+
+<li><b><b>Cons</b></b>
+<ul>
+<li>Working with linear types is taxing due to its ergonomics. More importantly, it is not necessary for the use case
+here, since we are not dealing with resources that need uniqueness.</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-org8b011f5">
+<h3 id="org8b011f5">Experiment: LinearTypes For Temporal Logic</h3>
+<p>
+(I don't really know what I am talking about, please help!)
+</p>
+</section>
+<section id="slide-org5faa128">
+<h4 id="org5faa128">Encode "Temporal Logic" As Some "monad"-like Thing Using <code>QualifiedDo</code></h4>
+<ul>
+<li><p>
+<i>Linearly-Versioned Monad</i>
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #9FC59F;">-- | Linear versioned monad (LVM) is a parameterized reader monad with linear safety.</span>
+<span style="color: #F0DFAF; font-weight: bold;">newtype</span> <span style="color: #7CB8BB;">LVM</span> ctx va vb a <span style="color: #DFAF8F;">=</span>
+  <span style="color: #7CB8BB;">MkLVM</span> (ctx <span style="color: #DFAF8F;">&#8888;</span> (<span style="color: #7CB8BB;">Dict</span> (va <span style="color: #DFAF8F;">&lt;=</span> vb), ctx, a))
+
+(<span style="color: #93E0E3;">&gt;&gt;=</span>) <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">KnownNat</span> va, <span style="color: #7CB8BB;">KnownNat</span> vb, <span style="color: #7CB8BB;">KnownNat</span> vc) <span style="color: #DFAF8F;">=&gt;</span>
+  <span style="color: #7CB8BB;">LVM</span> ctx va vb a <span style="color: #DFAF8F;">&#8888;</span>
+  (a <span style="color: #DFAF8F;">&#8888;</span> <span style="color: #7CB8BB;">LVM</span> ctx vb vc b) <span style="color: #DFAF8F;">&#8888;</span>
+  <span style="color: #7CB8BB;">LVM</span> ctx va vc b
+
+<span style="color: #93E0E3;">pure</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">KnownNat</span> v <span style="color: #DFAF8F;">=&gt;</span>
+  a <span style="color: #DFAF8F;">&#8888;</span> <span style="color: #7CB8BB;">LVM</span> ctx v v a
+</code></pre>
+</div></li>
+
+</ul>
+</section>
+<section id="slide-orgf342ba9">
+<h4 id="orgf342ba9">Make Ports as "Variables" Again</h4>
+<ul>
+<li><p>
+Make ports easier to use; automatic "dup" port, so you don't need to deal with multiplicity.
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">lvmvar_test4</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">StaticFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
+<span style="color: #93E0E3;">lvmvar_test4</span> <span style="color: #DFAF8F;">=</span> <span style="color: #DFAF8F;">$</span>lfn <span style="color: #DFAF8F;">$</span> ylvm'vv
+  <span style="color: #DFAF8F;">\</span>x y <span style="color: #DFAF8F;">-&gt;</span> LVM.do
+    x1 <span style="color: #DFAF8F;">&lt;-</span> ytakev x
+    x2 <span style="color: #DFAF8F;">&lt;-</span> ytakev x
+    y1 <span style="color: #DFAF8F;">&lt;-</span> ytakev y
+    ymakev (x1 <span style="color: #DFAF8F;">+</span> x2 <span style="color: #DFAF8F;">*</span> y1)
+</code></pre>
+</div></li>
+<li>Finer-grained variable restrictiveness to work with temporal logic:
+<ul>
+<li><code>Ur</code>: unrestricted value, a pattern recommended in linear-base.</li>
+<li><code>Uv</code>, <code>Rv</code>: Unrestricted/restricted use in any version of the system.</li>
+<li><code>Us</code>, <code>Rs</code>: Unrestricted/restricted use in any state.</li>
+
+</ul></li>
+
+</ul>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+navigationMode: "linear", transitionSpeed: "fast",
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>

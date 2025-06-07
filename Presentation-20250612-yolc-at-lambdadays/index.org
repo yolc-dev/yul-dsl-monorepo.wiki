@@ -1,0 +1,151 @@
+#+title: Yolc - Embedding Smart Contracts in Haskell
+#+-subtitle: LambdaDays 2025 (2025-06-12)
+#+author: Miao (@hellwolf), Superfluid Protocol
+#+email: zhicheng.miao@gmail.com
+
+#+startup: overview
+#+options: num:nil toc:nil timestamp:nil
+#+reveal_init_options: navigationMode: "linear", transitionSpeed: "fast"
+#+reveal_theme: night
+#+reveal_trans: concave
+#+reveal_extra_css: ../css/presentation-dark.css
+#+-reveal_title_slide_background: ../images/sf-slide-dark2022-bg1.png
+#+-reveal_default_slide_background: ../images/sf-slide-dark2022-bg1.png
+
+#+begin_notes :revisions
+|       Date | Notes                       |
+| 2025-06-07 | ZuriHac 2025 project pitch. |
+#+end_notes
+
+* Motivation
+- Bring Haskell's type system to the world of Ethereum smart contracts.
+- Experiment with LinearTypes to encode some forms of temporal logic.
+* Quick Demo
+** Integrated With Ethereum Toolchain End-to-end
+- It works with /foundry/, a popular development tool for Ethereum.
+- (demo) test Haskell generated code in foundry.
+** Data Versioning using LinearTypes.
+- It is a simple case of "temporal logic" that has real-world use cases.
+- (demo) ERC20 mint function.
+* Approach
+** Haskell Code ↝ Category (YulCat) ↝ Yul | GraphViz | ...
+- (demo) Print yul code and preview with GraphViz in a GHCi session.
+*** "YulCat" is a GADT and a Category That Compose:
+  #+begin_src haskell
+data YulCat eff a b where
+  -- ...
+  YulId   :: YulO1 a     => YulCat eff a a
+  YulComp :: YulO3 a b c => YulCat eff c b -> YulCat eff a c -> YulCat eff a b
+  -- ...
+  #+end_src
+*** "YulCat" Are These Categories:
+#+begin_src haskell
+  -- ** Symmetric Monoidal Category
+  YulProd :: YulO4 a b c d => YulCat eff a b -> YulCat eff c d -> YulCat eff (a ⊗ c) (b ⊗ d)
+  YulSwap :: YulO2 a b     => YulCat eff (a ⊗ b) (b ⊗ a)
+  -- ** Cartesian Category
+  YulFork :: YulO3 a b c => YulCat eff a b -> YulCat eff a c -> YulCat eff a (b ⊗ c)
+  YulExl  :: YulO2 a b   => YulCat eff (a ⊗ b) a
+  YulExr  :: YulO2 a b   => YulCat eff (a ⊗ b) b
+  YulDis  :: YulO1 a     => YulCat eff a ()
+  YulDup  :: YulO1 a     => YulCat eff a (a ⊗ a)
+  -- ** Cartesian Closed
+  YulApply :: YulO2 a b   => YulCat eff (YulExp eff a b ⊗ a) b
+  YulCurry :: YulO3 a b c => YulCat eff (a ⊗ b) c -> YulCat eff a (YulExp eff b c)
+#+end_src
+*** Other Non-Categorical to Make It Useful
+#+begin_src haskell
+  -- ^ Call an external contract at the address along with a possible msgValue.
+  YulCall :: (YulO2 a b , AssertNonPureEffect eff) =>
+    Selector -> YulCat eff (CallParams, a) b
+  -- ^ Get storage word.
+  YulSGet :: (YulO1 a, ABIWordValue a , AssertNonPureEffect eff) =>
+    YulCat eff B32 a
+  -- ^ Put storage word.
+  YulSPut :: (YulO1 a, ABIWordValue a, AssertOmniEffect eff) =>
+    YulCat eff (B32, a) ()
+#+end_src
+*** Yul is a IR.
+- Solidity compiler (solc) can compile Yul to Ethereum virtual machine bytecode.
+** Haskell Code to Category: Provide functions that work with ~YulCat(-, a)~
+#+begin_src haskell
+-- | Helper function for if-then-else expression in yul.
+yulIfThenElse :: forall eff b r. YulO2 b r =>
+  YulCat eff r BOOL -> YulCat eff r b -> YulCat eff r b -> YulCat eff r b
+yulIfThenElse c a b = YulSwitch (c >.> yulSafeCast) [(1, a), (0, b)] yulRevert
+#+end_src
+
+- **Pros**
+  - Working directly with objects in the categories allows you to forget about the categories under the hood.
+
+- **Cons**
+  - It also gives a false sense of working with "variables" as in Haskell, which it is not. Generally, "Sharing is
+    tricky in embedded DSL, since host aliasing may correspond to copying of the underlying objects rather than their
+    sharing."
+*** Var Sharing Example
+  #+begin_src haskell
+varNoSharing :: PureFn (U256 -> U256 -> U256 -> U256)
+varNoSharing = $fn \a b c ->
+  let z = a + b * c in z * z
+
+varSharingL :: PureFn (U256 -> U256 -> U256 -> U256)
+varSharingL = $lfn $ yulports'pp
+  \a b c ->
+  let z = a + b * c in dup'l z & uncurry (*) -- (z1, z2) -> z1 * z2
+  #+end_src
+
+#+REVEAL_HTML: <div class="left">
+#+-ATTR_HTML: :width 20%
+[[file:images/varNoSharing.png]]
+#+REVEAL_HTML: </div>
+
+#+REVEAL_HTML: <div class="right">
+#+-ATTR_HTML: :width 20%
+[[file:images/varSharingL.png]]
+#+REVEAL_HTML: </div>
+** Haskell Code to Category: "Evaluating Linear Functions to Symmetric Monoidal Categories."
+#+begin_src haskell
+encode :: (a ~> b) -> (forall r. YulO1 r => P k r a ⊸ P k r b)
+decode :: (forall r. YulO1 r => P k r a ⊸ P k r b) -> (a ~> b)
+#+end_src
+
+- **Pros**
+ - It paves the way for encoding some temporal logic.
+ - It solves the "sharing" issue for free by applying the explicit "dup" from the SMC category.
+
+- **Cons**
+ - Working with linear types is taxing due to its ergonomics. More importantly, it is not necessary for the use case
+   here, since we are not dealing with resources that need uniqueness.
+** Experiment: LinearTypes For Temporal Logic
+(I don't really know what I am talking about, please help!)
+
+*** Encode "Temporal Logic" As Some "monad"-like Thing Using ~QualifiedDo~
+- /Linearly-Versioned Monad/
+  #+begin_src haskell
+-- | Linear versioned monad (LVM) is a parameterized reader monad with linear safety.
+newtype LVM ctx va vb a =
+  MkLVM (ctx ⊸ (Dict (va <= vb), ctx, a))
+
+(>>=) :: (KnownNat va, KnownNat vb, KnownNat vc) =>
+  LVM ctx va vb a ⊸
+  (a ⊸ LVM ctx vb vc b) ⊸
+  LVM ctx va vc b
+
+pure :: KnownNat v =>
+  a ⊸ LVM ctx v v a
+  #+end_src
+*** Make Ports as "Variables" Again
+- Make ports easier to use; automatic "dup" port, so you don't need to deal with multiplicity.
+  #+begin_src haskell
+lvmvar_test4 :: StaticFn (U256 -> U256 -> U256)
+lvmvar_test4 = $lfn $ ylvm'vv
+  \x y -> LVM.do
+    x1 <- ytakev x
+    x2 <- ytakev x
+    y1 <- ytakev y
+    ymakev (x1 + x2 * y1)
+  #+end_src
+- Finer-grained variable restrictiveness to work with temporal logic:
+  - ~Ur~: unrestricted value, a pattern recommended in linear-base.
+  - ~Uv~, ~Rv~: Unrestricted/restricted use in any version of the system.
+  - ~Us~, ~Rs~: Unrestricted/restricted use in any state.
