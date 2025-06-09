@@ -31,20 +31,41 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/hel
 #+begin_center
 /REVISIONS:/
 |       Date | Notes                       |
-| 2025-06-07 | ZuriHac 2025 project pitch. |
+| 2025-06-09 | ZuriHac 2025 project pitch. |
 #+end_center
 
-* Motivation
+* What I Will Talk About
+- Motivation of the project.
+- Quick demo.
+- Dive into the approach.
+- Future plans.
+* Motivation for Yolc
 - Bring Haskell's type system to the world of Ethereum smart contracts.
 - Experiment with LinearTypes to encode some forms of temporal logic.
-* Quick Demo
-** Integrated With Ethereum Toolchain End-to-end
+* (Quick Demo)
+* Demo 1: Integrated With Ethereum Toolchain End-to-end
+#+ATTR_REVEAL: :frag (roll-in)
 - It works with /foundry/, a popular development tool for Ethereum.
-- (demo) test Haskell generated code in foundry.
-** Data Versioning using LinearTypes.
+- (demo) Test Haskell generated code in foundry
+  1) change test; see it fail; change it back.
+  2) `printFn`
+  3) `previewFn`
+* Demo 2: Data Versioning using LinearTypes.
+#+ATTR_REVEAL: :frag (roll-in)
 - It is a simple case of "temporal logic" that has real-world use cases.
 - (demo) ERC20 mint function.
-* Approach
+  1) explain through the code.
+  2) change the order of code; see it fail.
+  3) use type-hole to see why it fails.
+- Related topics I looked into:
+  - `crem` package from Tweag. ✅ Type safety of state transitions. ⛔ No type safety on vertices.
+* Future Plan
+#+ATTR_REVEAL: :frag (roll-in)
+- Feature completion.
+- Dogfooding: I will use it in production for some Superfluid's side applications.
+- Make cases for using LinearTypes for non-resource-uniqueness use cases.
+- Follow the work at: github:yolc-dev/yul-dsl-monorepo
+* (Approach)
 ** Haskell Code ↝ Category (YulCat) ↝ Yul | GraphViz | ...
 - (demo) Print yul code and preview with GraphViz in a GHCi session.
 *** "YulCat" is a GADT and a Category That Compose:

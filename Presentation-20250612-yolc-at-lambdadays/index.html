@@ -56,8 +56,20 @@
 
 </aside>
 <section>
-<section id="slide-org1942fa1">
-<h2 id="org1942fa1">Motivation</h2>
+<section id="slide-orgf5de656">
+<h2 id="orgf5de656">What I Will Talk About</h2>
+<ul>
+<li>Motivation of the project.</li>
+<li>Quick demo.</li>
+<li>Dive into the approach.</li>
+<li>Future plans</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgfbc4c88">
+<h2 id="orgfbc4c88">Motivation for Yolc</h2>
 <ul>
 <li>Bring Haskell's type system to the world of Ethereum smart contracts.</li>
 <li>Experiment with LinearTypes to encode some forms of temporal logic.</li>
@@ -66,43 +78,74 @@
 </section>
 </section>
 <section>
-<section id="slide-orgc805d2e">
-<h2 id="orgc805d2e">Quick Demo</h2>
-<div class="outline-text-2" id="text-orgc805d2e">
-</div>
+<section id="slide-org70f300a">
+<h2 id="org70f300a">(Quick Demo)</h2>
 </section>
-<section id="slide-org3c6ae96">
-<h3 id="org3c6ae96">Integrated With Ethereum Toolchain End-to-end</h3>
+</section>
+<section>
+<section id="slide-org152c7c2">
+<h2 id="org152c7c2">Demo 1: Integrated With Ethereum Toolchain End-to-end</h2>
 <ul>
-<li>It works with <i>foundry</i>, a popular development tool for Ethereum.</li>
-<li>(demo) test Haskell generated code in foundry.</li>
+<li class="fragment roll-in">It works with <i>foundry</i>, a popular development tool for Ethereum.</li>
+<li class="fragment roll-in">(demo) Test Haskell generated code in foundry
+<ol>
+<li>change test; see it fail; change it back.</li>
+<li>`printFn`</li>
+<li>`previewFn`</li>
 
-</ul>
-</section>
-<section id="slide-org55d72db">
-<h3 id="org55d72db">Data Versioning using LinearTypes.</h3>
-<ul>
-<li>It is a simple case of "temporal logic" that has real-world use cases.</li>
-<li>(demo) ERC20 mint function.</li>
+</ol></li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-org905d679">
-<h2 id="org905d679">Approach</h2>
-<div class="outline-text-2" id="text-org905d679">
+<section id="slide-orga8eed83">
+<h2 id="orga8eed83">Demo 2: Data Versioning using LinearTypes.</h2>
+<ul>
+<li class="fragment roll-in">It is a simple case of "temporal logic" that has real-world use cases.</li>
+<li class="fragment roll-in">(demo) ERC20 mint function.
+<ol>
+<li>explain through the code.</li>
+<li>change the order of code; see it fail.</li>
+<li>use type-hole to see why it fails.</li>
+
+</ol></li>
+<li class="fragment roll-in">Related topics I looked into:
+<ul>
+<li>`crem` package from Tweag. ✅ Type safety of state transitions. ⛔ No type safety on vertices.</li>
+
+</ul></li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgc80ead9">
+<h2 id="orgc80ead9">Future Plan</h2>
+<ul>
+<li class="fragment roll-in">Feature completion.</li>
+<li class="fragment roll-in">Dogfooding: I will use it in production for some Superfluid's side applications.</li>
+<li class="fragment roll-in">Make cases for using LinearTypes for non-resource-uniqueness use cases.</li>
+<li class="fragment roll-in">Follow the work at: github:yolc-dev/yul-dsl-monorepo</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgec366cd">
+<h2 id="orgec366cd">(Approach)</h2>
+<div class="outline-text-2" id="text-orgec366cd">
 </div>
 </section>
-<section id="slide-orgfc9faf4">
-<h3 id="orgfc9faf4">Haskell Code ↝ Category (YulCat) ↝ Yul | GraphViz | &#x2026;</h3>
+<section id="slide-org10c77df">
+<h3 id="org10c77df">Haskell Code ↝ Category (YulCat) ↝ Yul | GraphViz | &#x2026;</h3>
 <ul>
 <li>(demo) Print yul code and preview with GraphViz in a GHCi session.</li>
 
 </ul>
 </section>
-<section id="slide-orgc99c76c">
-<h4 id="orgc99c76c">"YulCat" is a GADT and a Category That Compose:</h4>
+<section id="slide-org6909698">
+<h4 id="org6909698">"YulCat" is a GADT and a Category That Compose:</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
@@ -113,8 +156,8 @@
 </code></pre>
 </div>
 </section>
-<section id="slide-org897548e">
-<h4 id="org897548e">"YulCat" Are These Categories:</h4>
+<section id="slide-orge40ab8b">
+<h4 id="orge40ab8b">"YulCat" Are These Categories:</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim>  <span style="color: #9FC59F;">-- ** Symmetric Monoidal Category</span>
@@ -132,8 +175,8 @@
 </code></pre>
 </div>
 </section>
-<section id="slide-org667dc2e">
-<h4 id="org667dc2e">Other Non-Categorical "Verbs" to Make It Useful</h4>
+<section id="slide-org5b06ab8">
+<h4 id="org5b06ab8">Other Non-Categorical "Verbs" to Make It Useful</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim>  <span style="color: #9FC59F;">-- ^ Call an external contract at the address along with a possible msgValue.</span>
@@ -148,15 +191,15 @@
 </code></pre>
 </div>
 </section>
-<section id="slide-orge46ba3b">
-<h4 id="orge46ba3b">Yul is a IR.</h4>
+<section id="slide-org6f47c6b">
+<h4 id="org6f47c6b">Yul is a IR.</h4>
 <ul>
 <li>Solidity compiler (solc) can compile Yul to Ethereum virtual machine bytecode.</li>
 
 </ul>
 </section>
-<section id="slide-org0b7d659">
-<h3 id="org0b7d659">Haskell Code to Category: Provide functions that work with <code>YulCat(-, a)</code></h3>
+<section id="slide-org4d56360">
+<h3 id="org4d56360">Haskell Code to Category: Provide functions that work with <code>YulCat(-, a)</code></h3>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #9FC59F;">-- | Helper function for if-then-else expression in yul.</span>
@@ -183,8 +226,8 @@ sharing."</li>
 
 </ul>
 </section>
-<section id="slide-orgbcb87ea">
-<h4 id="orgbcb87ea">Lack of Sharing Example:</h4>
+<section id="slide-org28d48e5">
+<h4 id="org28d48e5">Lack of Sharing Example:</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">varNoSharing</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">PureFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
@@ -194,13 +237,13 @@ sharing."</li>
 </div>
 
 
-<div id="orgc28d924" class="figure">
+<div id="orgdc1ca3d" class="figure">
 <p><img src="images/varNoSharing.png" alt="varNoSharing.png" />
 </p>
 </div>
 </section>
-<section id="slide-org8f6272b">
-<h3 id="org8f6272b">Haskell Code to Category: "Evaluating Linear Functions to Symmetric Monoidal Categories."</h3>
+<section id="slide-org4918fdb">
+<h3 id="org4918fdb">Haskell Code to Category: "Evaluating Linear Functions to Symmetric Monoidal Categories."</h3>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">encode</span> <span style="color: #DFAF8F;">::</span> (a <span style="color: #DFAF8F;">~&gt;</span> b) <span style="color: #DFAF8F;">-&gt;</span> (<span style="color: #F0DFAF; font-weight: bold;">forall</span> r<span style="color: #DFAF8F;">.</span> <span style="color: #7CB8BB;">YulO1</span> r <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">P</span> k r a <span style="color: #DFAF8F;">&#8888;</span> <span style="color: #7CB8BB;">P</span> k r b)
@@ -225,8 +268,8 @@ here, since we are not dealing with resources that need uniqueness.</li>
 
 </ul>
 </section>
-<section id="slide-org25dcafc">
-<h4 id="org25dcafc">Sharing With LinearTypes</h4>
+<section id="slide-orgef6f92f">
+<h4 id="orgef6f92f">Sharing With LinearTypes</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">varSharingL</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">PureFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
@@ -237,19 +280,19 @@ here, since we are not dealing with resources that need uniqueness.</li>
 </div>
 
 
-<div id="org6a17e05" class="figure">
+<div id="org0e32648" class="figure">
 <p><img src="images/varSharingL.png" alt="varSharingL.png" />
 </p>
 </div>
 </section>
-<section id="slide-org3a93b3b">
-<h3 id="org3a93b3b">Experiment: LinearTypes For Temporal Logic</h3>
+<section id="slide-orgb510a23">
+<h3 id="orgb510a23">Experiment: LinearTypes For Temporal Logic</h3>
 <p>
 (I don't really know what I am talking about, please help!)
 </p>
 </section>
-<section id="slide-org3c28f07">
-<h4 id="org3c28f07">Encode "Temporal Logic" As Some "monad"-like Thing Using <code>QualifiedDo</code></h4>
+<section id="slide-org1b22775">
+<h4 id="org1b22775">Encode "Temporal Logic" As Some "monad"-like Thing Using <code>QualifiedDo</code></h4>
 <ul>
 <li><p>
 <i>Linearly-Versioned Monad</i>
@@ -272,8 +315,8 @@ here, since we are not dealing with resources that need uniqueness.</li>
 
 </ul>
 </section>
-<section id="slide-orgb668416">
-<h4 id="orgb668416">Make Ports as "Variables" Again</h4>
+<section id="slide-orgc71f295">
+<h4 id="orgc71f295">Make Ports as "Variables" Again</h4>
 <ul>
 <li><p>
 Make ports easier to use; automatic "dup" port, so you don't need to deal with multiplicity.
