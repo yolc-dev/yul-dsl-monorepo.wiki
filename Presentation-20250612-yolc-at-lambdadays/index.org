@@ -1,6 +1,6 @@
 #+title: Yolc - Embedding Smart Contracts in Haskell
-#+-subtitle: LambdaDays 2025 (2025-06-12)
-#+author: Miao (@hellwolf), Superfluid Protocol
+#+subtitle: At LambdaDays 2025
+#+author: Miao, ZC (@hellwolf), Superfluid Protocol
 #+email: zhicheng.miao@gmail.com
 
 #+startup: overview
@@ -10,72 +10,123 @@
 #+reveal_trans: concave
 #+reveal_extra_css: ../css/presentation-dark.css
 #+-reveal_title_slide_background: ../images/sf-slide-dark2022-bg1.png
-#+-reveal_default_slide_background: ../images/sf-slide-dark2022-bg1.png
+#+reveal_default_slide_background: ../images/yolc-slides-bg.png
 
 #+begin_notes :revisions
 |       Date | Notes                       |
 | 2025-06-09 | ZuriHac 2025 project pitch. |
+| 2025-06-12 | LambdaDays 2025 talk.       |
 #+end_notes
 
 * What I Will Talk About
-- Motivation of the project.
-- Quick demo.
-- Dive into the approach.
-- Future plans.
-* Motivation for Yolc
-- Bring Haskell's type system to the world of Ethereum smart contracts.
-- Experiment with LinearTypes to encode some forms of temporal logic.
-* (Quick Demo)
-* Demo 1: Integrated With Ethereum Toolchain End-to-end
 #+ATTR_REVEAL: :frag (roll-in)
-- It works with /foundry/, a popular development tool for Ethereum.
-- (demo) Test Haskell generated code in foundry
-  1) change test; see it fail; change it back.
-  2) `printFn`
-  3) `previewFn`
-* Demo 2: Data Versioning using LinearTypes.
+- Motivation for the *Yolc* project.
+- Dive into the approaches used by *Yolc*:
+  #+ATTR_REVEAL: :frag (fade-up)
+  - Representing programs using *categories*.
+   #+ATTR_REVEAL: :frag (fade-in-then-out fade-in)
+    - Category theory?
+    - +Category theory+ Through diagrams.
+  - Deep-embedding programs in Haskell, aka. *embedded domain-specific language (EDSL)*.
+  - *A safety feature*: Using *LinearTypes* in Haskell to provide data versioning.
+- Interleaved with demos.
+- Next steps of the project, and how to get involved.
+* «Motivation For the Yolc Project»
+  #+ATTR_REVEAL: :frag (roll-in)
+- /Practice/: Bring /expressive type system/ of *Haskell* to the world of *Ethereum* /smart contracts/.
+- /Theory/: Experiment with Haskell's *LinearTypes* to encode some /safety models/, such as /linear-temporal logic
+  (LTL)/.
+- /Business/: Dogfood *Yolc* in the projects of Superfluid.
+* «Approaches»
+  #+ATTR_REVEAL: :frag (highlight-red none none none)
+- *Overview*
+- The /YulCat/ Category
+- Deep Embedding
+- Experiment With LinearTypes
+* Yolc Pipeline Architecture
+[[file:./images/yolc-pipeline-architecture.png]]
+* Demo 1: End-to-end With Ethereum Tool-chain
+(⚠️ DISCLAIMER: The project is still work-in-progress. ⚠️)
 #+ATTR_REVEAL: :frag (roll-in)
-- It is a simple case of "temporal logic" that has real-world use cases.
-- (demo) ERC20 mint function.
-  1) explain through the code.
-  2) change the order of code; see it fail.
-  3) use type-hole to see why it fails.
-- Related topics I looked into:
-  - `crem` package from Tweag. ✅ Type safety of state transitions. ⛔ No type safety on vertices.
-* Future Plan
+1) Walk through the project structure:
+   - ~Project.hs~
+   - ~Counter.hs~
+   - solidity tests
+2) It works with /foundry/, a popular development tool for Ethereum.
+   - (demo) Test Haskell generated code in foundry.
+   - change test; see it fail; change it back.
+3) Trying different interpreters:
+   - ~make repl-yol-demo~
+   - ~printFn incCounter~
+   - ~previewFn incCounter~
+* «Approaches»
+#+ATTR_REVEAL: :frag (none highlight-red none none)
+- Overview
+- *The /YulCat/ Category: Representing Programs as Diagrams*
+- Deep Embedding
+- Experiment With LinearTypes
+** What Is Solidity/Yul?
 #+ATTR_REVEAL: :frag (roll-in)
-- Feature completion.
-- Dogfooding: I will use it in production for some Superfluid's side applications.
-- Make cases for using LinearTypes for non-resource-uniqueness use cases.
-- Follow the work at: github:yolc-dev/yul-dsl-monorepo
-* (Approach)
-** Haskell Code ↝ Category (YulCat) ↝ Yul | GraphViz | ...
-- (demo) Print yul code and preview with GraphViz in a GHCi session.
-*** "YulCat" is a GADT and a Category That Compose:
-  #+begin_src haskell
+- Solidity compiler is /solc/. (Hence the project name yolc.)
+- Solidity compiler also supports an intemediate language called Yul.
+- Solidity can compile Yul to Ethereum virtual machine bytecode.
+** "YulCat" As a GADT
+#+begin_src haskell
+data YulCat eff a b where
+  -- ...
+#+end_src
+
+#+ATTR_HTML: :width 60%
+[[file:./images/cat-gadt.png]]
+
+#+ATTR_REVEAL: :frag (roll-in)
+- ~YulCat~ is a *GADT (Generalized Algebraic Data Type)* in Haskell.
+- ~a~ is the input type, ~b~ is the output type. (Ignore the ~eff~ for today's talk.)
+** "YulCat" As a Category
+#+begin_src haskell
 data YulCat eff a b where
   -- ...
   YulId   :: YulO1 a     => YulCat eff a a
   YulComp :: YulO3 a b c => YulCat eff c b -> YulCat eff a c -> YulCat eff a b
   -- ...
-  #+end_src
-*** "YulCat" Are These Categories:
+#+end_src
+
+#+ATTR_HTML: :width 60%
+[[file:images/cat-category.png]]
+
+#+ATTR_REVEAL: :frag (roll-in)
+- Technically, ~a ↝ b~ is a "morphism" in a category, where ~a~ and ~b~ are objects of the category.
+- A category must have an identity morphism for each object, and morphisms can compose intuitively.
+- But, in this diagrammatic view, we visualize morphisms as boxes, instead of arrows; and objects as edges, instead of
+  nodes.
+** "YulCat" As "Symmetric Monoidal" And "Cartesian" Categories
+
+#+ATTR_HTML: :width 100%
+[[file:images/cat-smc-cartesian.png]]
+#+REVEAL_HTML: <small>
+(Jean-Philippe Bernardy and Arnaud Spiwack. 2021. Evaluating Linear Functions to Symmetric Monoidal Categories)
+#+REVEAL_HTML: </small>
+
+#+ATTR_REVEAL: :frag (roll-in)
+- These categories make our diagrams formal.
+** "YulCat" As "Cartesian Closed"
 #+begin_src haskell
-  -- ** Symmetric Monoidal Category
-  YulProd :: YulO4 a b c d => YulCat eff a b -> YulCat eff c d -> YulCat eff (a ⊗ c) (b ⊗ d)
-  YulSwap :: YulO2 a b     => YulCat eff (a ⊗ b) (b ⊗ a)
-  -- ** Cartesian Category
-  YulFork :: YulO3 a b c => YulCat eff a b -> YulCat eff a c -> YulCat eff a (b ⊗ c)
-  YulExl  :: YulO2 a b   => YulCat eff (a ⊗ b) a
-  YulExr  :: YulO2 a b   => YulCat eff (a ⊗ b) b
-  YulDis  :: YulO1 a     => YulCat eff a ()
-  YulDup  :: YulO1 a     => YulCat eff a (a ⊗ a)
-  -- ** Cartesian Closed
+data YulCat eff a b where
+  -- ...
   YulApply :: YulO2 a b   => YulCat eff (YulExp eff a b ⊗ a) b
   YulCurry :: YulO3 a b c => YulCat eff (a ⊗ b) c -> YulCat eff a (YulExp eff b c)
+  -- ...
 #+end_src
-*** Other Non-Categorical "Verbs" to Make It Useful
+
+#+ATTR_HTML: :width 60%
+[[file:./images/cat-cartesian-closed.png]]
+
+#+ATTR_REVEAL: :frag (roll-in)
+- This allows us to encode "function objects", such as ~a -> b~, in the category.
+** Other Non-Categorical "Verbs"
 #+begin_src haskell
+data YulCat eff a b where
+  -- ...
   -- ^ Call an external contract at the address along with a possible msgValue.
   YulCall :: (YulO2 a b , AssertNonPureEffect eff) =>
     Selector -> YulCat eff (CallParams, a) b
@@ -85,64 +136,139 @@ data YulCat eff a b where
   -- ^ Put storage word.
   YulSPut :: (YulO1 a, ABIWordValue a, AssertOmniEffect eff) =>
     YulCat eff (B32, a) ()
+  -- ...
 #+end_src
-*** Yul is a IR.
-- Solidity compiler (solc) can compile Yul to Ethereum virtual machine bytecode.
-** Haskell Code to Category: Provide functions that work with ~YulCat(-, a)~
+#+REVEAL_HTML: <small>
+(This is an incomplete list.)
+#+REVEAL_HTML: </small>
+
+#+ATTR_REVEAL: :frag (roll-in)
+- Machine-specific or yet-to-be-expressed mathematically:
+  #+ATTR_REVEAL: :frag (fade-up)
+  - Storage operations: SGet, SPut.
+  - Message calls.
+  - Control flows: built-in functions, switch, tight-loop/foldable, etc.
+- The mathematical "verbs" and these are non-standard "verbs" together make "YulCat" useful.
+* «Approaches»
+#+ATTR_REVEAL: :frag (none none highlight-red none)
+- Overview
+- The /YulCat/ Category
+- *Deep Embedding: From /Haskell Code/ to /YulCat/*
+- Experiment With LinearTypes
+** Embedding Methods
+#+ATTR_REVEAL: :frag (highlight-red none)
+1) *Define Pure Functions*
+2) "Evaluating Linear Functions to Symmetric Monoidal Categories."
+*** Working With  ~forall r. r ↝  a~
 #+begin_src haskell
--- | Helper function for if-then-else expression in yul.
+f :: PureFn (U256 -> U256 -> U256)
+f = $fn \x y -> x + y
+
 yulIfThenElse :: forall eff b r. YulO2 b r =>
   YulCat eff r BOOL -> YulCat eff r b -> YulCat eff r b -> YulCat eff r b
 yulIfThenElse c a b = YulSwitch (c >.> yulSafeCast) [(1, a), (0, b)] yulRevert
 #+end_src
 
+#+ATTR_REVEAL: :frag (roll-in)
+- (Category-theoretically speaking, C(-, a) called a contravariant hom-functor.)
+- Individually, any diagrams of the same output: ~_ ↝ a~; together, they share the same input ~r~ (sub-diagrams of the
+  same diagram.)
 - **Pros**
+  #+ATTR_REVEAL: :frag (fade-up)
   - Working directly with objects in the categories allows you to forget about the categories under the hood.
-
 - **Cons**
+  #+ATTR_REVEAL: :frag (fade-down)
   - It also gives a false sense of working with "variables" as in Haskell, which it is not. Generally, "Sharing is
     tricky in embedded DSL, since host aliasing may correspond to copying of the underlying objects rather than their
-    sharing."
-*** Lack of Sharing Example:
+    sharing." (Kiselyov, Oleg. 2011)
+  - It should NEVER BE used with side effects.
+*** (Example) Lacking Of Sharing
   #+begin_src haskell
 varNoSharing :: PureFn (U256 -> U256 -> U256 -> U256)
 varNoSharing = $fn \a b c ->
   let z = a + b * c in z * z
   #+end_src
 
-#+-ATTR_HTML: :width 20%
+#+ATTR_HTML: :width 60%
 [[file:images/varNoSharing.png]]
-** Haskell Code to Category: "Evaluating Linear Functions to Symmetric Monoidal Categories."
+** Embedding Methods
+#+ATTR_REVEAL: :frag (none highlight-red)
+1) Define Pure Functions
+2) *"Evaluating Linear Functions to Symmetric Monoidal Categories."*
+*** What Is LinearTypes in Haskell? (1)
+#+begin_quote
+A function f is linear if: when its result is consumed exactly once, then its argument is consumed exactly once.
+
+Intuitively, it means that in every branch of the definition of f, its argument x must be used exactly once.
+#+end_quote
+*** What Is LinearTypes in Haskell? (2)
+#+begin_src haskell
+g  :: A -> B
+f  :: A %1 -> B
+f' :: A ⊸ B
+#+end_src
+
+#+ATTR_REVEAL: :frag (roll-in)
+- It is so-called "linearity on function arrows."
+- It can manage uniqueness of resource ownership, which has the same effect of rust's borrow checker.
+- But, it has the promise of providing other type-level safety, such as modeling linear-time temporal logic (LTL).
+*** Linear(-typed) Functions and SMC Correspondence
 #+begin_src haskell
 encode :: (a ~> b) -> (forall r. YulO1 r => P k r a ⊸ P k r b)
 decode :: (forall r. YulO1 r => P k r a ⊸ P k r b) -> (a ~> b)
 #+end_src
 
+#+ATTR_REVEAL: :frag (roll-in)
 - **Pros**
- - It paves the way for encoding some temporal logic.
- - It solves the "sharing" issue for free by applying the explicit "dup" from the SMC category.
-
+  #+ATTR_REVEAL: :frag (fade-up)
+  - It solves the "sharing" issue for free by applying the explicit "dup" from the SMC category.
+  - It paves the way for encoding some linear-time temporal logic.
 - **Cons**
- - Working with linear types is taxing due to its ergonomics. More importantly, it is not necessary for the use case
-   here, since we are not dealing with resources that need uniqueness.
-
-*** Sharing With LinearTypes
+  #+ATTR_REVEAL: :frag (fade-down)
+  - Working with linear types is taxing due to its ergonomics.
+  - More importantly, it is not necessary for our use case, since we are not dealing with resources that need
+    uniqueness.
+*** (Example) Sharing Using "Dup" (Cartesian Category)
   #+begin_src haskell
 varSharingL :: PureFn (U256 -> U256 -> U256 -> U256)
 varSharingL = $lfn $ yulports'pp
   \a b c ->
-  let z = a + b * c in dup'l z & uncurry (*) -- (z1, z2) -> z1 * z2
+  let z = a + b * c in dup'l z & uncurry (*)
   #+end_src
 
-#+-ATTR_HTML: :width 20%
+#+ATTR_HTML: :width 60%
 [[file:images/varSharingL.png]]
-** Experiment: LinearTypes For Temporal Logic
-(I don't really know what I am talking about, please help!)
 
-*** Encode "Temporal Logic" As Some "monad"-like Thing Using ~QualifiedDo~
-- /Linearly-Versioned Monad/
+#+ATTR_REVEAL: :frag (roll-in)
+- ⚠️ Because of linear-types, "dup" is required by the type system. In another word, sharing is mandatory.
+* «Approaches»
+#+ATTR_REVEAL: :frag (none none none highlight-red)
+- Overview
+- The /YulCat/ Category
+- Deep Embedding: From Haskell Code to /YulCat/
+- *Experiment With LinearTypes: Data Versioning & Linear-time Temporal Logic*
+** ⚠️ Disclaimer of The Experiment ⚠️
+- My approach is highly experimental.
+- I have not surveyed enough of relevant papers to back all my claims up, yet.
+** Linear-time Temporal Logic
+#+ATTR_HTML: :width 40%
+[[file:./images/ltl-example.png]]
+#+REVEAL_HTML: <small>
+(courtesy to "Introduction to LTL" by @andreipopescu3454)
+#+REVEAL_HTML: </small>
+
+#+ATTR_REVEAL: :frag (roll-in)
+- A few temporal logic operators: Until, Next, Always, Never, Eventually, etc.
+- Model programs as labeled transition systems (LTS). They are like state machines or finite-state automaton (FSA).
+- Model checking the properties expressed in temporal logic:
+  #+ATTR_REVEAL: :frag (fade-up)
+  - Safety property: “something bad must not happen.”
+  - Liveness property: “something good must happen.”
+** Using Graded Monad And ~QualifiedDo~
+#+ATTR_REVEAL: :frag (roll-in)
+- Ultimate goal: encode "linear-time temporal logic" (LTL) models as "graded monads."
+- One success so far, the /Linearly-Versioned Monad/:
   #+begin_src haskell
--- | Linear versioned monad (LVM) is a parameterized reader monad with linear safety.
 newtype LVM ctx va vb a =
   MkLVM (ctx ⊸ (Dict (va <= vb), ctx, a))
 
@@ -154,7 +280,8 @@ newtype LVM ctx va vb a =
 pure :: KnownNat v =>
   a ⊸ LVM ctx v v a
   #+end_src
-*** Make Ports as "Variables" Again
+- Data versioning is a simple application of "temporal logic" that has real-world benefits.
+**  COMMENT Encapsulate Ports As "Variables" Again
 - Make ports easier to use; automatic "dup" port, so you don't need to deal with multiplicity.
   #+begin_src haskell
 lvmvar_test4 :: StaticFn (U256 -> U256 -> U256)
@@ -169,3 +296,28 @@ lvmvar_test4 = $lfn $ ylvm'vv
   - ~Ur~: unrestricted value, a pattern recommended in linear-base.
   - ~Uv~, ~Rv~: Unrestricted/restricted use in any version of the system.
   - ~Us~, ~Rs~: Unrestricted/restricted use in any state.
+** Demo 2: Data Versioning using LinearTypes.
+#+ATTR_REVEAL: :frag (roll-in)
+- (demo) ERC20 mint function.
+  1) Explain through the code.
+  2) Change the order of code; see it fail.
+  3) Use type-hole to see why it fails.
+- Related topics I looked into:
+  - `crem` package from Tweag. ✅ Type safety of state transitions. ⛔ No type safety on vertices.
+* «Next Steps»
+#+ATTR_REVEAL: :frag (roll-in)
+- Feature completion.
+- Dogfooding: I will use it in production for some Superfluid's side applications.
+- Make cases for using LinearTypes for non-resource-uniqueness use cases.
+* Thank You!
+- ⭐ Star github:yolc-dev/yul-dsl-monorepo.
+- 👉 Join the matrix channel, Link available on https://yolc.dev/.
+- 👍 Follow ~@yolc_dev~ on X social.
+
+---
+
+#+REVEAL_HTML: <small>
+Transcript available from [[https://github.com/yolc-dev/yul-dsl-monorepo/wiki]]:
+#+ATTR_HTML: :width 50%
+[[file:./images/download-transcript-from-github-wki.png]]
+#+REVEAL_HTML: </small>
