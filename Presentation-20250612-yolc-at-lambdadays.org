@@ -101,7 +101,7 @@ data YulCat eff a b where
 #+ATTR_REVEAL: :frag (roll-in)
 - ~YulCat~ is a *GADT (Generalized Algebraic Data Type)* in Haskell.
 - In the definition, ~a~ is the input type and ~b~ is the output type. (Ignore the ~eff~ for today's talk.)
-** "YulCat" As a Category
+** "YulCat" As a Category (1)
 #+begin_src haskell
 data YulCat eff a b where
   -- ...
@@ -109,15 +109,22 @@ data YulCat eff a b where
   YulComp :: YulO3 a b c => YulCat eff c b -> YulCat eff a c -> YulCat eff a b
   -- ...
 #+end_src
-
 #+ATTR_HTML: :width 60%
 [[Presentation-20250612-yolc-at-lambdadays/images/cat-category.png]]
 
-#+ATTR_REVEAL: :frag (roll-in)
-- Technically, ~a ↝ b~ is a "morphism" in a category, where ~a~ and ~b~ are objects of the category.
+** "YulCat" As a Category (2)
+#+REVEAL_HTML: <div class="left">
+#+ATTR_HTML: :width 100%
+[[Presentation-20250612-yolc-at-lambdadays/images/cat-category.png]]
+#+REVEAL_HTML: </div>
+
+#+REVEAL_HTML: <div class="right" style="text-align: left">
+#+ATTR_REVEAL: :frag (fade-in-then-semi-out roll-in)
+- Category-theoretically speaking, ~a ↝ b~ is a "morphism" in a category, where ~a~ and ~b~ are objects of the category.
 - A category must have an identity morphism for each object, and morphism compose with each other intuitively.
 - But, in this diagrammatic view, we visualize morphism as boxes instead of arrows and objects as edges instead of
   nodes.
+#+REVEAL_HTML: </div>
 ** "YulCat" As "Symmetric Monoidal" And "Cartesian" Categories
 #+ATTR_HTML: :width 100%
 [[Presentation-20250612-yolc-at-lambdadays/images/cat-smc-cartesian.png]]
@@ -177,7 +184,7 @@ data YulCat eff a b where
 #+ATTR_REVEAL: :frag (highlight-red none)
 1) *Define Pure Functions*
 2) "Evaluating Linear Functions to Symmetric Monoidal Categories."
-*** Working With  ~forall r. r ↝  a~
+*** Working With  ~forall r. r ↝  a~ (1)
 #+begin_src haskell
 f :: PureFn (U256 -> U256 -> U256)
 f = $fn \x y -> x + y
@@ -187,10 +194,12 @@ yulIfThenElse :: forall eff b r. YulO2 b r =>
 yulIfThenElse c a b = YulSwitch (c >.> yulSafeCast) [(1, a), (0, b)] yulRevert
 #+end_src
 
-#+ATTR_REVEAL: :frag (roll-in)
+#+ATTR_REVEAL: :frag (fade-in-then-semi-out roll-in)
 - (Category-theoretically speaking, C(-, a) called a contravariant hom-functor.)
-- Individually, any diagrams of the same output: ~_ ↝ a~; together, they share the same input ~r~ (sub-diagrams of the
-  same diagram.)
+- Individually, any diagrams of the same output: ~_ ↝ a~; together, they share the same input ~r~.
+  - Think of them as sub-diagrams of the same diagram.
+*** Working With  ~forall r. r ↝  a~ (2)
+#+ATTR_REVEAL: :frag (roll-in)
 - **Pros**
   #+ATTR_REVEAL: :frag (fade-up)
   - Working directly with objects in the categories allows you to forget about the categories under the hood.
@@ -207,7 +216,7 @@ varNoSharing = $fn \a b c ->
   let z = a + b * c in z * z
   #+end_src
 
-#+ATTR_HTML: :width 60%
+#+ATTR_HTML: :width 40%
 [[Presentation-20250612-yolc-at-lambdadays/images/varNoSharing.png]]
 ** Embedding Methods
 #+ATTR_REVEAL: :frag (none highlight-red)
@@ -255,7 +264,7 @@ varSharingL = $lfn $ yulports'pp
   let z = a + b * c in dup'l z & uncurry (*)
   #+end_src
 
-#+ATTR_HTML: :width 60%
+#+ATTR_HTML: :width 40%
 [[Presentation-20250612-yolc-at-lambdadays/images/varSharingL.png]]
 
 #+ATTR_REVEAL: :frag (roll-in)
@@ -279,20 +288,24 @@ varSharingL = $lfn $ yulports'pp
   - `crem` package from /Tweag/.
      - ✅ Type safety of state transitions.
      - ⛔ No type safety on vertices.
-** Linear-time Temporal Logic
-#+ATTR_HTML: :width 40%
+** Linear-time Temporal Logic as Models
+#+REVEAL_HTML: <div class="left">
+#+ATTR_HTML: :width 90%
 [[Presentation-20250612-yolc-at-lambdadays/./images/ltl-example.png]]
 #+REVEAL_HTML: <small>
 (Courtesy of the "Introduction to LTL" series by @andreipopescu3454 on YouTube.)
 #+REVEAL_HTML: </small>
+#+REVEAL_HTML: </div>
 
+#+REVEAL_HTML: <div class="right" style="text-align: left">
 #+ATTR_REVEAL: :frag (roll-in)
 - A few temporal logic operators: Until, Next, Always, Never, Eventually, etc.
 - Model programs as labeled transition systems (LTS). They are like state machines or finite-state automaton (FSA).
-- Model checking the properties expressed in temporal logic:
-  #+ATTR_REVEAL: :frag (fade-up)
-  - Safety property: “something bad must not happen.”
-  - Liveness property: “something good must happen.”
+#+REVEAL_HTML: </div>
+** Model Checking of LTL
+#+ATTR_REVEAL: :frag (roll-in)
+- Safety property: “something bad must not happen.”
+- Liveness property: “something good must happen.”
 ** Using Graded Monad And ~QualifiedDo~
 #+ATTR_REVEAL: :frag (roll-in)
 - Ultimate goal: encode "linear-time temporal logic" (LTL) models as "graded monads."
