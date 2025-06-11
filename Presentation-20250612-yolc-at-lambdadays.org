@@ -54,8 +54,7 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/hel
 * «Motivation For the Yolc Project»
 #+ATTR_REVEAL: :frag (roll-in)
 - /Practice/: Bring /expressive type system/ of *Haskell* to the world of *Ethereum* /smart contracts/.
-- /Theory/: Experiment with Haskell's *LinearTypes* to encode some /safety models/, such as /linear-temporal logic
-  (LTL)/.
+- /Theory/: Experiment with Haskell's *LinearTypes* to encode some /safety models/, such as /linear-time temporal logic (LTL)/.
 - /Business/: "Dogfood" *Yolc* in the projects of Superfluid.
 * «Approaches»
   #+ATTR_REVEAL: :frag (highlight-red none none none)
@@ -195,9 +194,10 @@ yulIfThenElse c a b = YulSwitch (c >.> yulSafeCast) [(1, a), (0, b)] yulRevert
 #+end_src
 
 #+ATTR_REVEAL: :frag (fade-in-then-semi-out roll-in)
-- (Category-theoretically speaking, C(-, a) called a contravariant hom-functor.)
-- Individually, any diagrams of the same output: ~_ ↝ a~; together, they share the same input ~r~.
-  - Think of them as sub-diagrams of the same diagram.
+- Category-theoretically speaking, C(-, a) called a contravariant hom-functor.
+- Individually, each is a set of diagrams of the *same output*: ~_ ↝ a~.
+- Together, they share the *same input*: ~r ↝ _~.
+- Think of them as sub-diagrams of the same diagram.
 *** Working With  ~forall r. r ↝  a~ (2)
 #+ATTR_REVEAL: :frag (roll-in)
 - **Pros**
@@ -207,7 +207,7 @@ yulIfThenElse c a b = YulSwitch (c >.> yulSafeCast) [(1, a), (0, b)] yulRevert
   #+ATTR_REVEAL: :frag (fade-down)
   - Generally, "Sharing is tricky in embedded DSL, since host aliasing may correspond to copying of the underlying
     objects rather than their sharing." (Kiselyov, Oleg. 2011)
-  - You should never build side effects with this, also because of the "sharing" problem: side effects should never be
+  - Because of the "sharing" problem, you should never build side effects with this: side effects should never be
     duplicated uncontrollably.
 *** (Example) Lack Of Sharing
   #+begin_src haskell
@@ -256,7 +256,7 @@ decode :: (forall r. YulO1 r => P k r a ⊸ P k r b) -> (a ~> b)
   - Working with linear types is taxing due to its ergonomics.
   - More importantly, it is not necessary for our use case since we are not dealing with resources that need
     uniqueness.
-*** (Example) Sharing Using "Dup" (Cartesian Category)
+*** (Example) Sharing Using "Dup" (From Cartesian Category)
   #+begin_src haskell
 varSharingL :: PureFn (U256 -> U256 -> U256 -> U256)
 varSharingL = $lfn $ yulports'pp
@@ -284,10 +284,6 @@ varSharingL = $lfn $ yulports'pp
   1) Explain through the code.
   2) Change the order of code; see it fail.
   3) Use type-hole to see why it fails.
-- Related work I looked into:
-  - `crem` package from /Tweag/.
-     - ✅ Type safety of state transitions.
-     - ⛔ No type safety on vertices.
 ** Linear-time Temporal Logic as Models
 #+REVEAL_HTML: <div class="left">
 #+ATTR_HTML: :width 90%
@@ -306,7 +302,7 @@ varSharingL = $lfn $ yulports'pp
 #+ATTR_REVEAL: :frag (roll-in)
 - Safety property: “something bad must not happen.”
 - Liveness property: “something good must happen.”
-** Using Graded Monad And ~QualifiedDo~
+** Using Graded Monad And QualifiedDo
 #+ATTR_REVEAL: :frag (roll-in)
 - Ultimate goal: encode "linear-time temporal logic" (LTL) models as "graded monads."
 - One success so far, the /Linearly-Versioned Monad/:
@@ -342,7 +338,11 @@ lvmvar_test4 = $lfn $ ylvm'vv
 #+ATTR_REVEAL: :frag (roll-in)
 - Feature completion.
 - "Dogfooding": I will use it in production for some Superfluid's side applications.
-- Make cases for using LinearTypes for non-resource-uniqueness use cases.
+- Make cases for using LinearTypes for encoding labeled state transition systems.
+  - Prior work:
+    - `crem` package from /Tweag/.
+       - ✅ Type safety of state transitions.
+       - ⛔ No type safety on vertices.~
 * Thank You!
 - ⭐ Star github:yolc-dev/yul-dsl-monorepo.
 - 👉 Join the matrix channel, Link available on https://yolc.dev/.
