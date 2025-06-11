@@ -200,7 +200,7 @@ yulIfThenElse c a b = YulSwitch (c >.> yulSafeCast) [(1, a), (0, b)] yulRevert
     objects rather than their sharing." (Kiselyov, Oleg. 2011)
   - You should never build side effects with this, also because of the "sharing" problem: side effects should never be
     duplicated uncontrollably.
-*** (Example) Lacking Of Sharing
+*** (Example) Lack Of Sharing
   #+begin_src haskell
 varNoSharing :: PureFn (U256 -> U256 -> U256 -> U256)
 varNoSharing = $fn \a b c ->
