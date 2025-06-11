@@ -269,6 +269,16 @@ varSharingL = $lfn $ yulports'pp
 ** ⚠️ Disclaimer of The Experiment ⚠️
 - My approach is highly experimental.
 - I have not surveyed enough of relevant papers to back all my claims up, yet.
+** Demo 2: Data Versioning using LinearTypes.
+#+ATTR_REVEAL: :frag (roll-in)
+- (demo) ERC20 mint function.
+  1) Explain through the code.
+  2) Change the order of code; see it fail.
+  3) Use type-hole to see why it fails.
+- Related work I looked into:
+  - `crem` package from /Tweag/.
+     - ✅ Type safety of state transitions.
+     - ⛔ No type safety on vertices.
 ** Linear-time Temporal Logic
 #+ATTR_HTML: :width 40%
 [[Presentation-20250612-yolc-at-lambdadays/./images/ltl-example.png]]
@@ -315,16 +325,6 @@ lvmvar_test4 = $lfn $ ylvm'vv
   - ~Ur~: unrestricted value, a pattern recommended in linear-base.
   - ~Uv~, ~Rv~: Unrestricted/restricted use in any version of the system.
   - ~Us~, ~Rs~: Unrestricted/restricted use in any state.
-** Demo 2: Data Versioning using LinearTypes.
-#+ATTR_REVEAL: :frag (roll-in)
-- (demo) ERC20 mint function.
-  1) Explain through the code.
-  2) Change the order of code; see it fail.
-  3) Use type-hole to see why it fails.
-- Related work I looked into:
-  - `crem` package from /Tweag/.
-     - ✅ Type safety of state transitions.
-     - ⛔ No type safety on vertices.
 * «Next Steps»
 #+ATTR_REVEAL: :frag (roll-in)
 - Feature completion.
