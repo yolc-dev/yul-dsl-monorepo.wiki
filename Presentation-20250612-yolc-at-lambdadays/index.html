@@ -29,7 +29,7 @@
 <body>
 <div class="reveal">
 <div class="slides">
-<section id="sec-title-slide"><h1 class="title">Yolc - Embedding Smart Contracts in Haskell</h1><p class="subtitle">At LambdaDays 2025</p>
+<section id="sec-title-slide"><h1 class="title">Yolc - Embedding Smart Contracts in Haskell</h1><p class="subtitle">(LambdaDays 2025)</p>
 <h2 class="author">Miao, ZC (@hellwolf), Superfluid Protocol</h2>
 </section>
 <aside class="notes">
@@ -61,8 +61,8 @@
 
 </aside>
 <section>
-<section id="slide-orgacf4639" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="orgacf4639">What I Will Talk About</h2>
+<section id="slide-orga4efd0c" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="orga4efd0c">What I Will Talk About</h2>
 <ul>
 <li class="fragment roll-in">Motivation for the <b>Yolc</b> project.</li>
 <li class="fragment roll-in">Dive into the approaches used by <b>Yolc</b>:
@@ -78,26 +78,26 @@
 
 </ul></li>
 <li class="fragment roll-in">Interleaved with demos.</li>
-<li class="fragment roll-in">Next steps of the project, and how to get involved.</li>
+<li class="fragment roll-in">Next steps of the project and how to get involved.</li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-org68ca431" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="org68ca431">«Motivation For the Yolc Project»</h2>
+<section id="slide-org0383058" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="org0383058">«Motivation For the Yolc Project»</h2>
 <ul>
 <li class="fragment roll-in"><i>Practice</i>: Bring <i>expressive type system</i> of <b>Haskell</b> to the world of <b>Ethereum</b> <i>smart contracts</i>.</li>
 <li class="fragment roll-in"><i>Theory</i>: Experiment with Haskell's <b>LinearTypes</b> to encode some <i>safety models</i>, such as <i>linear-temporal logic
 (LTL)</i>.</li>
-<li class="fragment roll-in"><i>Business</i>: Dogfood <b>Yolc</b> in the projects of Superfluid.</li>
+<li class="fragment roll-in"><i>Business</i>: "Dogfood" <b>Yolc</b> in the projects of Superfluid.</li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-orgafc13c3" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="orgafc13c3">«Approaches»</h2>
+<section id="slide-org96c5de4" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="org96c5de4">«Approaches»</h2>
 <ul>
 <li class="fragment highlight-red"><b>Overview</b></li>
 <li>The <i>YulCat</i> Category</li>
@@ -108,49 +108,47 @@
 </section>
 </section>
 <section>
-<section id="slide-org7001727" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="org7001727">Yolc Pipeline Architecture</h2>
+<section id="slide-org1d10891" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="org1d10891">Yolc Pipeline Architecture</h2>
 
-<div id="orgdefeb9f" class="figure">
+<div id="org7c8525d" class="figure">
 <p><img src="./images/yolc-pipeline-architecture.png" alt="yolc-pipeline-architecture.png" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-org70a9a84" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="org70a9a84">Demo 1: End-to-end With Ethereum Tool-chain</h2>
+<section id="slide-orgf4284a3" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="orgf4284a3">Demo 1: End-to-end With Ethereum Tool-chain</h2>
 <p>
-(⚠️ DISCLAIMER: The project is still work-in-progress. ⚠️)
+(⚠️ DISCLAIMER: The project is still a work in progress. ⚠️)
 </p>
 <ol>
 <li class="fragment roll-in">Walk through the project structure:
 <ul>
-<li><code>Project.hs</code></li>
-<li><code>Counter.hs</code></li>
-<li>solidity tests</li>
+<li><code>Project.hs</code>, <code>Counter.hs</code>, solidity tests.</li>
 
 </ul></li>
-<li class="fragment roll-in">It works with <i>foundry</i>, a popular development tool for Ethereum.
+<li class="fragment roll-in">It works with <i>foundry</i>, a popular development tool for Ethereum:
 <ul>
-<li>(demo) Test Haskell generated code in foundry.</li>
-<li>change test; see it fail; change it back.</li>
+<li>Test Haskell-generated code using foundry: Change test; see it fail; change it back.</li>
 
 </ul></li>
-<li class="fragment roll-in">Trying different interpreters:
-<ul>
-<li><code>make repl-yol-demo</code></li>
-<li><code>printFn incCounter</code></li>
-<li><code>previewFn incCounter</code></li>
-
-</ul></li>
+<li class="fragment roll-in"><p>
+Trying different interpreters:
+</p>
+<pre class="example" id="org3a24dcd">
+   $ make repl-yol-demo
+   yolc &gt; printFn incCounter
+   yolc &gt; previewFn incCounter
+</pre></li>
 
 </ol>
 </section>
 </section>
 <section>
-<section id="slide-orgc157518" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="orgc157518">«Approaches»</h2>
+<section id="slide-orgd90d5d1" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="orgd90d5d1">«Approaches»</h2>
 <ul>
 <li>Overview</li>
 <li class="fragment highlight-red"><b>The <i>YulCat</i> Category: Representing Programs as Diagrams</b></li>
@@ -159,17 +157,17 @@
 
 </ul>
 </section>
-<section id="slide-org043c8f8" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org043c8f8">What Is Solidity/Yul?</h3>
+<section id="slide-org4ff4cdc" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="org4ff4cdc">What Is Solidity/Yul?</h3>
 <ul>
-<li class="fragment roll-in">Solidity compiler is <i>solc</i>. (Hence the project name yolc.)</li>
-<li class="fragment roll-in">Solidity compiler also supports an intemediate language called Yul.</li>
-<li class="fragment roll-in">Solidity can compile Yul to Ethereum virtual machine bytecode.</li>
+<li class="fragment roll-in">Solidity compiler is <b>solc</b>. (Hence the project name <b>yolc</b>.)</li>
+<li class="fragment roll-in">Solidity compiler also supports an intermediate language called <b>*Yul</b>.</li>
+<li class="fragment roll-in">Solidity can compile Yul to bytecode of Ethereum virtual machine.</li>
 
 </ul>
 </section>
-<section id="slide-org309365a" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org309365a">"YulCat" As a GADT</h3>
+<section id="slide-orgbfe0461" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="orgbfe0461">"YulCat" As a GADT</h3>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
@@ -178,19 +176,19 @@
 </div>
 
 
-<div id="orga20920f" class="figure">
+<div id="org38c3d1f" class="figure">
 <p><img src="./images/cat-gadt.png" alt="cat-gadt.png" width="60%" />
 </p>
 </div>
 
 <ul>
 <li class="fragment roll-in"><code>YulCat</code> is a <b>GADT (Generalized Algebraic Data Type)</b> in Haskell.</li>
-<li class="fragment roll-in"><code>a</code> is the input type, <code>b</code> is the output type. (Ignore the <code>eff</code> for today's talk.)</li>
+<li class="fragment roll-in">In the definition, <code>a</code> is the input type and <code>b</code> is the output type. (Ignore the <code>eff</code> for today's talk.)</li>
 
 </ul>
 </section>
-<section id="slide-org9107d24" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org9107d24">"YulCat" As a Category</h3>
+<section id="slide-org2189240" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="org2189240">"YulCat" As a Category</h3>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
@@ -202,23 +200,23 @@
 </div>
 
 
-<div id="org40c5262" class="figure">
+<div id="org2a548c4" class="figure">
 <p><img src="images/cat-category.png" alt="cat-category.png" width="60%" />
 </p>
 </div>
 
 <ul>
 <li class="fragment roll-in">Technically, <code>a ↝ b</code> is a "morphism" in a category, where <code>a</code> and <code>b</code> are objects of the category.</li>
-<li class="fragment roll-in">A category must have an identity morphism for each object, and morphisms can compose intuitively.</li>
-<li class="fragment roll-in">But, in this diagrammatic view, we visualize morphisms as boxes, instead of arrows; and objects as edges, instead of
+<li class="fragment roll-in">A category must have an identity morphism for each object, and morphism compose with each other intuitively.</li>
+<li class="fragment roll-in">But, in this diagrammatic view, we visualize morphism as boxes instead of arrows and objects as edges instead of
 nodes.</li>
 
 </ul>
 </section>
-<section id="slide-orgd4eea4a" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="orgd4eea4a">"YulCat" As "Symmetric Monoidal" And "Cartesian" Categories</h3>
+<section id="slide-orgdb59155" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="orgdb59155">"YulCat" As "Symmetric Monoidal" And "Cartesian" Categories</h3>
 
-<div id="org18e047a" class="figure">
+<div id="org28af404" class="figure">
 <p><img src="images/cat-smc-cartesian.png" alt="cat-smc-cartesian.png" width="100%" />
 </p>
 </div>
@@ -233,8 +231,8 @@ nodes.</li>
 
 </ul>
 </section>
-<section id="slide-orge5128d5" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="orge5128d5">"YulCat" As "Cartesian Closed"</h3>
+<section id="slide-org8ab70fa" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="org8ab70fa">"YulCat" As "Cartesian Closed"</h3>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
@@ -246,27 +244,27 @@ nodes.</li>
 </div>
 
 
-<div id="org5e547fd" class="figure">
+<div id="orgaef9053" class="figure">
 <p><img src="./images/cat-cartesian-closed.png" alt="cat-cartesian-closed.png" width="60%" />
 </p>
 </div>
 
 <ul>
-<li class="fragment roll-in">This allows us to encode "function objects", such as <code>a -&gt; b</code>, in the category.</li>
+<li class="fragment roll-in">This allows us to encode "function objects," such as <code>a -&gt; b</code>, in the category.</li>
 
 </ul>
 </section>
-<section id="slide-orgf883296" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="orgf883296">Other Non-Categorical "Verbs"</h3>
+<section id="slide-orga08b912" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="orga08b912">Other Non-Categorical "Verbs"</h3>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">data</span> <span style="color: #7CB8BB;">YulCat</span> eff a b <span style="color: #F0DFAF; font-weight: bold;">where</span>
   <span style="color: #5F7F5F;">-- </span><span style="color: #7F9F7F;">...</span>
   <span style="color: #9FC59F;">-- ^ Call an external contract at the address along with a possible msgValue.</span>
-  <span style="color: #7CB8BB;">YulCall</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO2</span> a b , <span style="color: #7CB8BB;">AssertNonPureEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
+  <span style="color: #7CB8BB;">YulCall</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO2</span> a b, <span style="color: #7CB8BB;">AssertNonPureEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
     <span style="color: #7CB8BB;">Selector</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">YulCat</span> eff (<span style="color: #7CB8BB;">CallParams</span>, a) b
   <span style="color: #9FC59F;">-- ^ Get storage word.</span>
-  <span style="color: #7CB8BB;">YulSGet</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO1</span> a, <span style="color: #7CB8BB;">ABIWordValue</span> a , <span style="color: #7CB8BB;">AssertNonPureEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
+  <span style="color: #7CB8BB;">YulSGet</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO1</span> a, <span style="color: #7CB8BB;">ABIWordValue</span> a, <span style="color: #7CB8BB;">AssertNonPureEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
     <span style="color: #7CB8BB;">YulCat</span> eff <span style="color: #7CB8BB;">B32</span> a
   <span style="color: #9FC59F;">-- ^ Put storage word.</span>
   <span style="color: #7CB8BB;">YulSPut</span> <span style="color: #DFAF8F;">::</span> (<span style="color: #7CB8BB;">YulO1</span> a, <span style="color: #7CB8BB;">ABIWordValue</span> a, <span style="color: #7CB8BB;">AssertOmniEffect</span> eff) <span style="color: #DFAF8F;">=&gt;</span>
@@ -294,8 +292,8 @@ nodes.</li>
 </section>
 </section>
 <section>
-<section id="slide-org34910a7" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="org34910a7">«Approaches»</h2>
+<section id="slide-org51c5fd8" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="org51c5fd8">«Approaches»</h2>
 <ul>
 <li>Overview</li>
 <li>The <i>YulCat</i> Category</li>
@@ -304,16 +302,16 @@ nodes.</li>
 
 </ul>
 </section>
-<section id="slide-org8fbdf12" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org8fbdf12">Embedding Methods</h3>
+<section id="slide-orgf4cb620" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="orgf4cb620">Embedding Methods</h3>
 <ol>
 <li class="fragment highlight-red"><b>Define Pure Functions</b></li>
 <li>"Evaluating Linear Functions to Symmetric Monoidal Categories."</li>
 
 </ol>
 </section>
-<section id="slide-org4a36d67" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h4 id="org4a36d67">Working With  <code>forall r. r ↝  a</code></h4>
+<section id="slide-org1a48348" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h4 id="org1a48348">Working With  <code>forall r. r ↝  a</code></h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">f</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">PureFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
@@ -336,17 +334,17 @@ same diagram.)</li>
 </ul></li>
 <li class="fragment roll-in"><b><b>Cons</b></b>
 <ul>
-<li class="fragment fade-down">It also gives a false sense of working with "variables" as in Haskell, which it is not. Generally, "Sharing is
-tricky in embedded DSL, since host aliasing may correspond to copying of the underlying objects rather than their
-sharing." (Kiselyov, Oleg. 2011)</li>
-<li class="fragment fade-down">It should NEVER BE used with side effects.</li>
+<li class="fragment fade-down">Generally, "Sharing is tricky in embedded DSL, since host aliasing may correspond to copying of the underlying
+objects rather than their sharing." (Kiselyov, Oleg. 2011)</li>
+<li class="fragment fade-down">You should never build side effects with this, also because of the "sharing" problem: side effects should never be
+duplicated uncontrollably.</li>
 
 </ul></li>
 
 </ul>
 </section>
-<section id="slide-org5bfa34d" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h4 id="org5bfa34d">(Example) Lacking Of Sharing</h4>
+<section id="slide-org994cf76" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h4 id="org994cf76">(Example) Lacking Of Sharing</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">varNoSharing</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">PureFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
@@ -356,21 +354,21 @@ sharing." (Kiselyov, Oleg. 2011)</li>
 </div>
 
 
-<div id="org8a46dcc" class="figure">
+<div id="orgb7b546a" class="figure">
 <p><img src="images/varNoSharing.png" alt="varNoSharing.png" width="60%" />
 </p>
 </div>
 </section>
-<section id="slide-org00f1347" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org00f1347">Embedding Methods</h3>
+<section id="slide-org8e6f320" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="org8e6f320">Embedding Methods</h3>
 <ol>
 <li>Define Pure Functions</li>
 <li class="fragment highlight-red"><b>"Evaluating Linear Functions to Symmetric Monoidal Categories."</b></li>
 
 </ol>
 </section>
-<section id="slide-orgb1b21da" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h4 id="orgb1b21da">What Is LinearTypes in Haskell? (1)</h4>
+<section id="slide-org371710a" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h4 id="org371710a">What Is LinearTypes in Haskell? (1)</h4>
 <blockquote >
 <p>
 A function f is linear if: when its result is consumed exactly once, then its argument is consumed exactly once.
@@ -381,8 +379,8 @@ Intuitively, it means that in every branch of the definition of f, its argument 
 </p>
 </blockquote>
 </section>
-<section id="slide-orgfe1a902" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h4 id="orgfe1a902">What Is LinearTypes in Haskell? (2)</h4>
+<section id="slide-org7e6f2be" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h4 id="org7e6f2be">What Is LinearTypes in Haskell? (2)</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">g</span>  <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">A</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">B</span>
@@ -393,13 +391,14 @@ Intuitively, it means that in every branch of the definition of f, its argument 
 
 <ul>
 <li class="fragment roll-in">It is so-called "linearity on function arrows."</li>
-<li class="fragment roll-in">It can manage uniqueness of resource ownership, which has the same effect of rust's borrow checker.</li>
-<li class="fragment roll-in">But, it has the promise of providing other type-level safety, such as modeling linear-time temporal logic (LTL).</li>
+<li class="fragment roll-in">It can manage the uniqueness of resource ownership similar to Rust's borrow checker.</li>
+<li class="fragment roll-in">Additionally, it is of providing supporting other type-level safety, such as modeling linear-time temporal logic
+(LTL).</li>
 
 </ul>
 </section>
-<section id="slide-org18e1b83" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h4 id="org18e1b83">Linear(-typed) Functions and SMC Correspondence</h4>
+<section id="slide-org11ba2d4" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h4 id="org11ba2d4">Linear(-typed) Functions and SMC Correspondence</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">encode</span> <span style="color: #DFAF8F;">::</span> (a <span style="color: #DFAF8F;">~&gt;</span> b) <span style="color: #DFAF8F;">-&gt;</span> (<span style="color: #F0DFAF; font-weight: bold;">forall</span> r<span style="color: #DFAF8F;">.</span> <span style="color: #7CB8BB;">YulO1</span> r <span style="color: #DFAF8F;">=&gt;</span> <span style="color: #7CB8BB;">P</span> k r a <span style="color: #DFAF8F;">&#8888;</span> <span style="color: #7CB8BB;">P</span> k r b)
@@ -417,15 +416,15 @@ Intuitively, it means that in every branch of the definition of f, its argument 
 <li class="fragment roll-in"><b><b>Cons</b></b>
 <ul>
 <li class="fragment fade-down">Working with linear types is taxing due to its ergonomics.</li>
-<li class="fragment fade-down">More importantly, it is not necessary for our use case, since we are not dealing with resources that need
+<li class="fragment fade-down">More importantly, it is not necessary for our use case since we are not dealing with resources that need
 uniqueness.</li>
 
 </ul></li>
 
 </ul>
 </section>
-<section id="slide-orgece21b1" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h4 id="orgece21b1">(Example) Sharing Using "Dup" (Cartesian Category)</h4>
+<section id="slide-org1931bde" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h4 id="org1931bde">(Example) Sharing Using "Dup" (Cartesian Category)</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #93E0E3;">varSharingL</span> <span style="color: #DFAF8F;">::</span> <span style="color: #7CB8BB;">PureFn</span> (<span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span> <span style="color: #DFAF8F;">-&gt;</span> <span style="color: #7CB8BB;">U256</span>)
@@ -436,20 +435,20 @@ uniqueness.</li>
 </div>
 
 
-<div id="orgcd38f02" class="figure">
+<div id="org237145f" class="figure">
 <p><img src="images/varSharingL.png" alt="varSharingL.png" width="60%" />
 </p>
 </div>
 
 <ul>
-<li class="fragment roll-in">⚠️ Because of linear-types, "dup" is required by the type system. In another word, sharing is mandatory.</li>
+<li class="fragment roll-in">⚠️ Because of linear types, "dup" is required by the type system. In other words, sharing is mandatory.</li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-orge012bb1" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="orge012bb1">«Approaches»</h2>
+<section id="slide-orga6e9206" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="orga6e9206">«Approaches»</h2>
 <ul>
 <li>Overview</li>
 <li>The <i>YulCat</i> Category</li>
@@ -458,24 +457,24 @@ uniqueness.</li>
 
 </ul>
 </section>
-<section id="slide-org67f5378" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org67f5378">⚠️ Disclaimer of The Experiment ⚠️</h3>
+<section id="slide-orgb28a6ae" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="orgb28a6ae">⚠️ Disclaimer of The Experiment ⚠️</h3>
 <ul>
 <li>My approach is highly experimental.</li>
 <li>I have not surveyed enough of relevant papers to back all my claims up, yet.</li>
 
 </ul>
 </section>
-<section id="slide-org7fdb4b4" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org7fdb4b4">Linear-time Temporal Logic</h3>
+<section id="slide-org1597b22" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="org1597b22">Linear-time Temporal Logic</h3>
 
-<div id="orgae0cfa1" class="figure">
+<div id="orge119cc0" class="figure">
 <p><img src="./images/ltl-example.png" alt="ltl-example.png" width="40%" />
 </p>
 </div>
 <small>
 <p>
-(courtesy to "Introduction to LTL" by @andreipopescu3454)
+(Courtesy of the "Introduction to LTL" series by @andreipopescu3454 on YouTube.)
 </p>
 </small>
 
@@ -491,8 +490,8 @@ uniqueness.</li>
 
 </ul>
 </section>
-<section id="slide-org6de5dbf" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org6de5dbf">Using Graded Monad And <code>QualifiedDo</code></h3>
+<section id="slide-orgf1967ea" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="orgf1967ea">Using Graded Monad And <code>QualifiedDo</code></h3>
 <ul>
 <li class="fragment roll-in">Ultimate goal: encode "linear-time temporal logic" (LTL) models as "graded monads."</li>
 <li class="fragment roll-in"><p>
@@ -512,12 +511,12 @@ One success so far, the <i>Linearly-Versioned Monad</i>:
   a <span style="color: #DFAF8F;">&#8888;</span> <span style="color: #7CB8BB;">LVM</span> ctx v v a
 </code></pre>
 </div></li>
-<li class="fragment roll-in">Data versioning is a simple application of "temporal logic" that has real-world benefits.</li>
+<li class="fragment roll-in">Data versioning is a simple application of "temporal logic" with real-world benefits.</li>
 
 </ul>
 </section>
-<section id="slide-org76c28b6" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h3 id="org76c28b6">Demo 2: Data Versioning using LinearTypes.</h3>
+<section id="slide-orgb66a385" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h3 id="orgb66a385">Demo 2: Data Versioning using LinearTypes.</h3>
 <ul>
 <li class="fragment roll-in">(demo) ERC20 mint function.
 <ol>
@@ -526,9 +525,14 @@ One success so far, the <i>Linearly-Versioned Monad</i>:
 <li>Use type-hole to see why it fails.</li>
 
 </ol></li>
-<li class="fragment roll-in">Related topics I looked into:
+<li class="fragment roll-in">Related work I looked into:
 <ul>
-<li>`crem` package from Tweag. ✅ Type safety of state transitions. ⛔ No type safety on vertices.</li>
+<li>`crem` package from <i>Tweag</i>.
+<ul>
+<li>✅ Type safety of state transitions.</li>
+<li>⛔ No type safety on vertices.</li>
+
+</ul></li>
 
 </ul></li>
 
@@ -536,19 +540,19 @@ One success so far, the <i>Linearly-Versioned Monad</i>:
 </section>
 </section>
 <section>
-<section id="slide-org706b8fa" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="org706b8fa">«Next Steps»</h2>
+<section id="slide-orgb4769f4" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="orgb4769f4">«Next Steps»</h2>
 <ul>
 <li class="fragment roll-in">Feature completion.</li>
-<li class="fragment roll-in">Dogfooding: I will use it in production for some Superfluid's side applications.</li>
+<li class="fragment roll-in">"Dogfooding": I will use it in production for some Superfluid's side applications.</li>
 <li class="fragment roll-in">Make cases for using LinearTypes for non-resource-uniqueness use cases.</li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-org67d9875" data-background="../images/yolc-slides-bg.png" data-background-position="left">
-<h2 id="org67d9875">Thank You!</h2>
+<section id="slide-org7f54c0a" data-background="../images/yolc-slides-bg.png" data-background-position="left">
+<h2 id="org7f54c0a">Thank You!</h2>
 <ul>
 <li>⭐ Star github:yolc-dev/yul-dsl-monorepo.</li>
 <li>👉 Join the matrix channel, Link available on <a href="https://yolc.dev/">https://yolc.dev/</a>.</li>
@@ -565,7 +569,7 @@ One success so far, the <i>Linearly-Versioned Monad</i>:
 Transcript available from <a href="https://github.com/yolc-dev/yul-dsl-monorepo/wiki">https://github.com/yolc-dev/yul-dsl-monorepo/wiki</a>:
 </p>
 
-<div id="orgafeb511" class="figure">
+<div id="orgb6a5ca4" class="figure">
 <p><img src="./images/download-transcript-from-github-wki.png" alt="download-transcript-from-github-wki.png" width="50%" />
 </p>
 </div>
@@ -580,7 +584,7 @@ Transcript available from <a href="https://github.com/yolc-dev/yul-dsl-monorepo/
 // Full list of configuration options available here:
 // https://github.com/hakimel/reveal.js#configuration
 Reveal.initialize({
-navigationMode: "linear", transitionSpeed: "fast",
+navigationMode: "linear", transitionSpeed: "fast", slideNumber: "c",
 
 // Optional libraries used to extend on reveal.js
 dependencies: [
